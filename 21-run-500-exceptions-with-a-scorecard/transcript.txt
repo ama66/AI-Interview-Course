@@ -1,0 +1,25 @@
+AI Principal Engineer Coding Gym - Chapter 21
+Run 500 exceptions end to end and present the scorecard
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter twenty one. Goal: push five hundred rejected payments through the whole pipeline, rules, cascade, guards, tiers and ledger, and produce the scorecard and invariants you would present.
+
+[Slide 2: Inputs]
+You need uv. Nothing else: no key, no network. The shared helpers in common dot py ship with the chapter.
+
+[Slide 3: Outputs]
+Of five hundred exceptions, forty six percent are decided by rules, thirty seven percent are fully automatic, forty five need one click, and eighteen need a person. Proposals are ninety eight point four percent correct, all five invariants pass, and the model cost is a fraction of a cent each.
+
+[Slide 4: How the code works]
+Five hundred synthetic exceptions go through every part you've built. Rules first. Then the small model, escalating when unsure. A tool guard and a hard gate stop unsafe repairs. The tier decides who acts, and every step goes to the ledger. At the end, invariants that must all pass before a release.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab fourteen capstone dot py.
+
+[Slide 6: Proof it worked]
+You're done when the scorecard prints and all five invariants pass.
+
+[Slide 7: Next]
+This scorecard is your design round answer, with numbers behind it. Next, the last chapter: both test suites.

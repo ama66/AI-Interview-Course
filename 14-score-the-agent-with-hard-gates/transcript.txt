@@ -1,0 +1,25 @@
+AI Principal Engineer Coding Gym - Chapter 14
+Score the agent with hard gates, pass^k and honest confidence intervals
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter fourteen. Goal: score two versions of the agent on the cases rules couldn't decide, with accuracy, pass to the k, and a confidence interval, and block a release on any hard gate violation, however good the average.
+
+[Slide 2: Inputs]
+You need uv. Nothing else: no key, no network. The shared helpers in common dot py ship with the chapter.
+
+[Slide 3: Outputs]
+The candidate scores ninety one percent, with an interval from seventy eight to ninety seven, and no violations. The baseline scores seventy one percent with seven violations, so it is blocked. And the intervals overlap, so this sample can't prove the candidate is better.
+
+[Slide 4: How the code works]
+The golden set is the seven payments rules couldn't decide. Each version runs five times. Accuracy is averaged, pass to the five counts the cases right on every run, and a Wilson interval shows how sure you can be. Hard gates, like resubmitting to a closed account, are counted separately and any one blocks the release.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab zero seven evals dot py.
+
+[Slide 6: Proof it worked]
+You're done when the baseline is blocked by a hard gate and the note says the intervals overlap.
+
+[Slide 7: Next]
+Raise k and pass to the k drops: it measures consistency. Next, chapter fifteen: prompt injection.

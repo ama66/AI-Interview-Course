@@ -1,0 +1,12 @@
+AI Principal Engineer Coding Gym - Chapter 11 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter eleven: two separate defences between a model's request and the money.
+
+[Slide 2: Two independent checks]
+Two checks, independent of each other. The case scope is a sandbox: this case can only touch one customer's payments. The permission gate is policy: reads are allowed, small refunds pass, larger ones ask a human, and anything over a hard cap is denied in every mode. The model never approves itself.
+
+[Slide 3: In the interview]
+In the interview. Position: every write passes scope and policy, outside the model's reach. Mechanism: a scope per customer, allow ask deny, a hard cap. Evidence: another customer's payment was denied, and a declined refund moved nothing. Trade off: more asks, so tune the limits on evidence.

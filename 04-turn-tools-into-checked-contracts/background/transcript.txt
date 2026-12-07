@@ -1,0 +1,15 @@
+AI Principal Engineer Coding Gym - Chapter 04 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter four: a tool is a contract, and the harness enforces it.
+
+[Slide 2: Two halves of a tool]
+Each tool has two halves. The model reads the name, the description and the J S O N schema. The description decides when the model calls it, so it matters as much as the code. Only the harness holds the function. Every call is checked first: missing arguments, unknown ones, wrong types.
+
+[Slide 3: Business rules live in the tool]
+Business rules live inside the tool: the refund window, the amount left, whether the payment is disputed. Errors come back as text the model can read, so it can correct itself. The model can't skip a rule, because it never runs the code.
+
+[Slide 4: In the interview]
+In the interview. Position: tools are contracts the harness enforces. Mechanism: schemas checked before execution, rules inside the tool, errors as text. Evidence: four bad calls were stopped before any code ran. Trade off: more tool code, and rules that hold whatever the model says.

@@ -1,0 +1,12 @@
+AI Principal Engineer Coding Gym - Chapter 03 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter three: what a tool call is, and the loop that turns a model into an agent.
+
+[Slide 2: The agent loop]
+You give the model a list of tools: name, description and parameters. If it wants one, it replies with a tool call: the name and the arguments. The harness runs it and appends the result to the messages. Then you call the model again. When it replies with plain text, you're done. That loop is an agent.
+
+[Slide 3: In the interview]
+In the interview. Position: an agent is a loop, the model asks and the harness acts. Mechanism: tool calls are structured requests that only your code executes. Evidence: one tool and a loop turn no access into a real answer. Trade off: every turn is another call, so you cap the number of turns.

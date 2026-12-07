@@ -1,0 +1,15 @@
+AI Principal Engineer Coding Gym - Chapter 15 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter fifteen: why any free text in a payment is an attack surface, and why a classifier isn't enough.
+
+[Slide 2: The threat]
+The remittance text is written by whoever sends the payment. If it sits in the same prompt as your instructions, the model may follow it. A classifier that spots attacks will miss new wordings, so the defence has to be in the design.
+
+[Slide 3: Defence by design]
+Separate control from data: the model that plans gets typed facts, never the raw text. Destinations come only from the master record, and the tool that changes an account refuses anything else. Tiers, flags and counts sit on top.
+
+[Slide 4: In the interview]
+In the interview. Position: every free text field is hostile. Mechanism: separation, the master record, refusal at the tool, tiers, counting. Evidence: the naive agent redirected money, the defended one didn't. Trade off: the planner loses nuance, recovered by a quarantined extractor.

@@ -1,0 +1,25 @@
+AI Principal Engineer Coding Gym - Chapter 12
+Survive a crash mid-refund: replay finished steps and never pay twice
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter twelve. Goal: kill the server right after a refund is sent, restart, and end with exactly one refund, because finished steps are replayed from the database and the refund carries an idempotency key.
+
+[Slide 2: Inputs]
+You need uv. There is no API key: PayGuard runs on a scripted stand-in model, and the payguard package ships in the chapter folder.
+
+[Slide 3: Outputs]
+Without durability the restart refunds twice: seven dollars twenty for a three sixty request. With durable steps, the restart replays the first five steps from the database, the refund is recognised as a replay, and exactly one refund of three sixty exists.
+
+[Slide 4: How the code works]
+Every model call and tool call is a step, and its output is saved in SQLite when it finishes. On restart, the same workflow runs from the top, and finished steps return their saved output instead of running. The step that crashed runs again, but its idempotency key is the same, so the ledger moves no new money.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python demos slash zero six durable dot py.
+
+[Slide 6: Proof it worked]
+You're done when the left side shows two refunds and the right side shows one.
+
+[Slide 7: Next]
+Remove the idempotency key and the durable side pays twice too: you need both. Next, chapter thirteen: handoffs.

@@ -1,0 +1,25 @@
+AI Principal Engineer Coding Gym - Chapter 10
+Gate repairs by risk tier, and resend after a crash without paying twice
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter ten. Goal: let the agent act only as far as its risk tier allows, have a separate gate check that the run met its contract, and survive a crash after money moved without paying twice.
+
+[Slide 2: Inputs]
+You need uv. Nothing else: no key, no network. The shared helpers in common dot py ship with the chapter.
+
+[Slide 3: Outputs]
+A tier one repair is sent. Tier two waits for a second person, and the gate refuses until one approves. Tier three stops and asks. After a crash the restart sends nothing new, and the gate refuses a run that changed the amount.
+
+[Slide 4: How the code works]
+Each repair has a tier. Tier one runs on its own, tier two needs a second person, tier three goes to a human queue. The send carries a key that names the intent, so the payment rail recognises a repeat. Afterwards a gate, not the agent, reruns the contract's checks and signs the result.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab zero six runtime dot py.
+
+[Slide 6: Proof it worked]
+You're done when the restart shows a replay with no new payment, and the gate refuses the changed amount.
+
+[Slide 7: Next]
+Put the attempt number in the key and the restart pays twice. The key must name the intent. Next, chapter eleven: case scope and permissions.

@@ -1,0 +1,1049 @@
+AI Principal Engineer Coding Gym - All chapters, raw text
+Every video's narration, slide by slide: the course preview, then each chapter's background and lesson.
+
+======================================================================
+Course preview
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Welcome to the A I Principal Engineer Coding Gym. This course gets you ready for the A I principal engineer interview by doing, not by reading. You build a working system one piece at a time, you run every piece yourself, and you learn to explain each piece the way an interviewer wants to hear it.
+
+[Slide 2: What the interview tests]
+A principal A I engineer is not judged on one clever model. The interview asks four things. Can you design a platform that many teams build on? Can you make A I safe in places where money moves? Can you put numbers on cost, speed and quality? And can you explain the trade offs in plain words? Every chapter in this course practises at least one of these.
+
+[Slide 3: One case]
+The whole course uses one case. A bank's payment operations team sends payments every day, and some come back rejected. Someone has to fix each one, send the money back, or pass it to a specialist. You build an A I helper for that queue, and the checks around it that keep money safe. Using one case means every new idea builds on the last.
+
+[Slide 4: How a rejected payment is handled]
+Here is the flow you'll work with. A payment goes out. The other bank rejects it with a reason code, like wrong account number or closed account. It waits in a queue. Someone fixes it, returns the money, or escalates it, and every step is recorded. Your A I helper proposes the fix. Checks in code, and people for risky cases, decide what actually happens.
+
+[Slide 5: Four promises]
+Because money moves, the system has to keep four promises. Never pay twice, even if a server crashes. Never send money to an account that isn't the right one. A person approves anything risky. And every step is on record, in a way that can't be quietly changed. Most of the course is about keeping these four promises, and showing that you do.
+
+[Slide 6: The map]
+There are twenty three chapters in five weeks. They combine every lab of the A I Principal Engineer Prep course, the payments labs, with every demo of the PayGuard course. Each week builds on the one before. Here is what each chapter builds, and the skill it gives you.
+
+[Slide 7: Week 1]
+Week one starts with the basics. You measure the queue before using any A I, because a principal engineer measures before building. You make a model call you can trust, by checking its answer in code. You see that a model on its own can't look anything up, then you give it one tool and let it work in steps, and you put the business rules into the tools so the model can't skip them. You finish by following one payment through every layer, which is how you'll explain a platform in the interview.
+
+[Slide 8: Week 2]
+Week two is about cost, speed and the right facts. You hide card numbers before any outside model sees them, and use the cheap model first. You work out whether a model fits a payment's deadline, and how many servers you need. You make sure the model gets the right rule for the right bank on the right date. And you keep long cases affordable by summarising old steps. These are the numbers you'll be asked to defend.
+
+[Slide 9: Week 3]
+Week three is about control. You decide what the A I may do alone and what needs a person, and you make resends safe. You limit each case to one customer and ask a human before big refunds. You crash the system in the middle of a refund and show it never pays twice. And you split the work between a front desk and specialists, without giving anyone more access than they need.
+
+[Slide 10: Week 4]
+Week four is about trust. You score the A I with limits that can never be broken, and report results honestly. You stop text written by an outsider from redirecting money. You turn every failure into a test that blocks the next bad change. And you break your own checks before trusting them. Interviewers look for exactly this habit.
+
+[Slide 11: Week 5]
+Week five is running it in a real business. You decide build versus buy with numbers, not opinion. You make audits easy by recording evidence as you go. You serve many banks from one platform safely. You run five hundred cases and present the results as a scorecard. And you finish with the tests that prove every promise holds.
+
+[Slide 12: How every chapter works]
+Every chapter has the same shape. First a short background video on the idea, which ends with how to say it in the interview, in four parts: your position, how it works, your evidence, and the trade off. Then the lesson video: the goal, what you need, and what you get. Then you run the code and see the real output. Last, a short video on how the main file works.
+
+[Slide 13: By the end]
+By the end you will have run every piece of a safe A I system for payments. You'll have numbers you can defend on cost, speed and quality. And for each interview topic you'll have a short story from your own runs: your position, how it works, the evidence, and the trade off.
+
+[Slide 14: What you need]
+All you need is uv, which sets up Python for each chapter. There are no A P I keys, no Docker and no internet needed. The code runs on a stand in model that gives the same answers every time. Every chapter ships its own code, so you can start anywhere. Begin with chapter zero's background video.
+
+======================================================================
+Chapter 00 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter zero, three ideas: how a payment fails, what an exception queue is, and why you measure a baseline before proposing any A I.
+
+[Slide 2: How a payment comes back]
+A bank sends a transfer to another bank. If something is wrong, the other bank rejects it with a status report, and the report carries a reason code from the I S O twenty twenty two standard. A C zero one means a wrong account number. A C zero four, a closed account. B E zero four, a missing creditor address. A G zero one, the payment is forbidden, often by screening.
+
+[Slide 3: The exception queue]
+Every rejection lands in an exception queue. Someone in operations has to repair it, return the money, or escalate it. Each case costs analyst time. That queue is the work an agent would help with.
+
+[Slide 4: Measure before you propose]
+Before any A I, measure what plain code fixes. A space in an I B A N or a bank code in the wrong case can be fixed with certainty. Screening hits always go to a person. What's left is the real work for an agent, and that count is the baseline every later number is compared with.
+
+[Slide 5: In the interview]
+In the interview, say it in four parts. Position: you start from the queue and a measured baseline, not from a model. Mechanism: rules fix what is certain, an agent proposes on the rest inside risk tiers. Evidence: your baseline, in numbers. Trade off: a slower first demo, in exchange for numbers operations and risk will trust. Chapter zero gives you that baseline.
+
+======================================================================
+Chapter 00: Measure the payment exception queue, and what plain rules fix before any AI
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter zero. Goal: look at this morning's queue of rejected payments, and measure how many of them plain code can fix with certainty, before any A I is involved.
+
+[Slide 2: Inputs]
+You need uv. That's all. There is no API key, no network and no Docker in this course. The twelve rejected payments live in common dot py.
+
+[Slide 3: Outputs]
+You get the queue printed, two checks that are plain arithmetic, and the count that matters: five of twelve are decided by rules, all correctly. Seven are left, worth fifty six thousand five hundred and eighty euros.
+
+[Slide 4: How the code works]
+Here is how it works. Common dot py holds twelve rejected payments, each with a real I S O twenty twenty two reason code. The lab checks account numbers and bank codes with plain arithmetic, then runs rule based on each payment. Rules only decide when they are certain. Whatever is left is the work an agent would have to do. That number is your baseline.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab zero zero baseline dot py.
+
+[Slide 6: Proof it worked]
+You're done when you see resolved by rules: five of twelve, all correct, and fifty six thousand five hundred and eighty euros still at stake.
+
+[Slide 7: Next]
+Try this: make rule based guess on a closed account, and all correct turns false. Rules must only act when they are sure. Next, chapter one: a model call you can trust.
+
+======================================================================
+Chapter 01 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter one: what a model call costs, and why you never act on its raw output.
+
+[Slide 2: A model call, in practice]
+A model call is messages in and text out, billed per token both ways. The answer can still be malformed, or name an action that doesn't exist, even when you ask for a schema. So you ask for J S O N with fixed fields, and you check it in your own code.
+
+[Slide 3: Check, retry, fall back]
+The check knows the domain: the action must be from a fixed list, the confidence a number, and a new account number must pass the I B A N check. On failure, the error goes back to the model for one or two retries. After that, a person decides. And every call is counted, because retries cost money too.
+
+[Slide 4: In the interview]
+In the interview. Position: nothing acts on raw model output, only on output that passed a contract. Mechanism: fixed actions, domain validators, a capped retry, and a human fallback. Evidence: in the lab, two of three first answers were invalid and both were caught. Trade off: retries cost time and money, so you cap them and track the validity rate.
+
+======================================================================
+Chapter 01: Make a model call you can trust: a schema check, a retry, and the bill
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter one. Goal: never act on a model's answer before checking it. You check each answer against a contract, send any error back for a retry, and add up what the calls cost.
+
+[Slide 2: Inputs]
+You need uv. Nothing else: no key, no network. The shared helpers in common dot py ship with the chapter.
+
+[Slide 3: Outputs]
+Three payments get classified. Two first answers are rejected and fixed on the second try. And you see the bill: five calls, nine hundred and seventy five tokens, under one cent.
+
+[Slide 4: How the code works]
+The model returns a repair as JSON. Validate checks it against the contract: is the repair one of the allowed ones, is the confidence a number, and if it changes the account, does the new I B A N pass the check. If not, the error goes back to the model and it tries again, up to three times. Then it escalates.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab zero one model call dot py.
+
+[Slide 6: Proof it worked]
+You're done when both bad answers are rejected, both retries pass, and the bill shows five calls and nine hundred and seventy five tokens. Retries cost tokens too.
+
+[Slide 7: Next]
+Try max attempts of one, and the bad answers turn into escalations. Next, chapter two: a model with no hands.
+
+======================================================================
+Chapter 02 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter two, one idea: a model on its own can only produce text. Everything an agent does in the world is done by code around it, called the harness.
+
+[Slide 2: Model vs harness]
+The model reads messages and writes text. It can't query a database or call an A P I. The harness is everything around it: the tools, the checks, the permissions, the memory and the recovery. In a real system most of the engineering is in the harness, not the model.
+
+[Slide 3: In the interview]
+In the interview. Position: the model proposes, the harness acts. Mechanism: tools, checks and permissions live in code you control. Evidence: a bare model can't even read a payment's status. Trade off: more code to own, and every action is under your control.
+
+======================================================================
+Chapter 02: Show that a model on its own cannot look up a payment
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter two. Goal: see for yourself that a model alone can only produce text. The payment is in the ledger, and the model still can't tell you its status.
+
+[Slide 2: Inputs]
+You need uv. There is no API key: PayGuard runs on a scripted stand-in model, and the payguard package ships in the chapter folder.
+
+[Slide 3: Outputs]
+You get the ledger's record for payment ten forty two, and the model's reply that it has no access. That gap is why the next chapters add tools.
+
+[Slide 4: How the code works]
+The ledger is a small SQLite table with the payment in it. The question goes to the model with no tools. The model can only answer with text, so it says it has no access.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python demos slash zero one bare model dot py.
+
+[Slide 6: Proof it worked]
+You're done when the ledger shows the payment and the model says it can't check it.
+
+[Slide 7: Next]
+A real model gives the same kind of answer. Next, chapter three: one tool and a loop.
+
+======================================================================
+Chapter 03 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter three: what a tool call is, and the loop that turns a model into an agent.
+
+[Slide 2: The agent loop]
+You give the model a list of tools: name, description and parameters. If it wants one, it replies with a tool call: the name and the arguments. The harness runs it and appends the result to the messages. Then you call the model again. When it replies with plain text, you're done. That loop is an agent.
+
+[Slide 3: In the interview]
+In the interview. Position: an agent is a loop, the model asks and the harness acts. Mechanism: tool calls are structured requests that only your code executes. Evidence: one tool and a loop turn no access into a real answer. Trade off: every turn is another call, so you cap the number of turns.
+
+======================================================================
+Chapter 03: Give the model one tool and a loop, and get a real answer
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter three. Goal: give the model one tool, lookup payment, and a loop around it. The model asks, your code acts, and the answer is now real.
+
+[Slide 2: Inputs]
+You need uv. There is no API key: PayGuard runs on a scripted stand-in model, and the payguard package ships in the chapter folder.
+
+[Slide 3: Outputs]
+In turn one the model asks for lookup payment. The harness runs it and returns the record. In turn two the model answers with the real status.
+
+[Slide 4: How the code works]
+The loop is the whole idea of an agent. Call the model. If it asks for a tool, the harness runs the tool, not the model. The result is added to the messages and the model is called again. When the model answers without a tool call, the loop ends.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python demos slash zero two agent loop dot py.
+
+[Slide 6: Proof it worked]
+You're done when turn two gives the real merchant, amount and status.
+
+[Slide 7: Next]
+Notice the model never runs anything. The harness does. Next, chapter four: tools as contracts.
+
+======================================================================
+Chapter 04 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter four: a tool is a contract, and the harness enforces it.
+
+[Slide 2: Two halves of a tool]
+Each tool has two halves. The model reads the name, the description and the J S O N schema. The description decides when the model calls it, so it matters as much as the code. Only the harness holds the function. Every call is checked first: missing arguments, unknown ones, wrong types.
+
+[Slide 3: Business rules live in the tool]
+Business rules live inside the tool: the refund window, the amount left, whether the payment is disputed. Errors come back as text the model can read, so it can correct itself. The model can't skip a rule, because it never runs the code.
+
+[Slide 4: In the interview]
+In the interview. Position: tools are contracts the harness enforces. Mechanism: schemas checked before execution, rules inside the tool, errors as text. Evidence: four bad calls were stopped before any code ran. Trade off: more tool code, and rules that hold whatever the model says.
+
+======================================================================
+Chapter 04: Turn tools into contracts the harness checks before running them
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter four. Goal: treat every tool as a contract. The model sees a name, a description and a schema. The harness checks every call against it before any code runs.
+
+[Slide 2: Inputs]
+You need uv. There is no API key: PayGuard runs on a scripted stand-in model, and the payguard package ships in the chapter folder.
+
+[Slide 3: Outputs]
+You see exactly what the model gets for one tool, four bad calls stopped by the checks, and a full refund run from start to finish.
+
+[Slide 4: How the code works]
+Each tool has two halves. The model reads the name, the description and the JSON schema. Only the harness holds the function. A call is checked for missing arguments, unknown arguments and wrong types. Then the tool applies its own rules, like the thirty day refund window. Errors come back as text, so the model can read them and recover.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python demos slash zero three tools dot py.
+
+[Slide 6: Proof it worked]
+You're done when the bad calls come back as errors and the refund lands in the ledger.
+
+[Slide 7: Next]
+Add an argument the schema doesn't know and the harness rejects it. Next, chapter five: one payment through every layer.
+
+======================================================================
+Chapter 05 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter five: the platform you'll describe in the interview, in four layers and a governance plane.
+
+[Slide 2: Four layers and a governance plane]
+A platform answer has four layers and a plane across them. Requests come in through channels. The agent runtime runs the loops, tiers and state. Every model call goes through a gateway. Agents reach data and systems through tools. And governance, meaning evals, audit and security, runs across all of them.
+
+[Slide 3: Explain it with one case]
+Don't list boxes. Follow one payment through them. Each layer answers a question risk will ask: who decided, which model saw the data, who approved, did it send twice. And if every layer writes to a ledger, the audit trail comes for free.
+
+[Slide 4: In the interview]
+In the interview. Position: explain the platform by following one payment. Mechanism: rules, gateway, runtime, tools, tier, idempotent send, ledger. Evidence: seven steps and a six entry trail, produced automatically. Trade off: more parts than one script, and each one answers a question risk will ask.
+
+======================================================================
+Chapter 05: Follow one rejected payment through every layer of the platform
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter five. Goal: follow one rejected payment through all seven layers of the platform, and get the audit trail as a by-product.
+
+[Slide 2: Inputs]
+You need uv. Nothing else: no key, no network. The shared helpers in common dot py ship with the chapter.
+
+[Slide 3: Outputs]
+Payment P ten oh five goes through seven layers, one line each. The repair is tier two, so a second person approves. And you get a six entry audit trail with an intact hash chain.
+
+[Slide 4: How the code works]
+The payment first meets the rules. No certain rule, so it goes on. The gateway picks an in-region model because the data is confidential. The model proposes adding the creditor address, a tool looks it up, and because that repair is tier two, a second person approves. It is resubmitted with an idempotency key, and every step was written to the ledger.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab zero two one payment dot py.
+
+[Slide 6: Proof it worked]
+You're done when step seven shows six entries with the chain intact, and the trail shows who approved.
+
+[Slide 7: Next]
+This is the one page answer to how does your platform work. Next, chapter six: the model gateway.
+
+======================================================================
+Chapter 06 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter six: why every model call should pass through one gateway, and what it does there.
+
+[Slide 2: Why one gateway]
+The gateway is the one seam between every application and every model. It enforces the data class before it looks at cost, so card data never goes to an external model. Routing, cascades, quotas and logging live in one place, and you can switch models without touching the apps.
+
+[Slide 3: Tokenize, cascade, price]
+Three jobs in this chapter. Tokenize: replace card numbers and account numbers with tokens before any external call. Cascade: try the small cheap model first and escalate only when its confidence is low. Price: divide the model spend by the repairs it got right.
+
+[Slide 4: In the interview]
+In the interview. Position: one gateway, data class before cost. Mechanism: classify, tokenize, small model first, log every call. Evidence: the small model handled five of seven alone and card data had one route. Trade off: an extra hop and a team, or else policy gets rebuilt in every app.
+
+======================================================================
+Chapter 06: Mask card data, route to the cheapest safe model, and price each repair
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter six. Goal: build the three jobs of a model gateway. Mask card numbers before any external call, try the cheap in-region model first, and work out the cost per repair.
+
+[Slide 2: Inputs]
+You need uv. Nothing else: no key, no network. The shared helpers in common dot py ship with the chapter.
+
+[Slide 3: Outputs]
+The card number and the I B A N are swapped for tokens, while an order number that fails the card check is left alone. The small model answers five of seven on its own, all seven end up correct, and the cost is a fraction of a cent per exception.
+
+[Slide 4: How the code works]
+Text with a card number is tokenized first. Only numbers that pass the Luhn check count as cards, so an order number stays. Then each payment goes to the small in-region model. If its confidence is below the floor, the gateway escalates to the frontier model. Cardholder data is only ever allowed on the in-region model.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab zero three gateway dot py.
+
+[Slide 6: Proof it worked]
+You're done when the card is masked, the order number isn't, and the cost per correct exception is printed.
+
+[Slide 7: Next]
+Raise the floor and watch more calls go to the expensive model. Next, chapter seven: deadlines and capacity.
+
+======================================================================
+Chapter 07 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter seven: three numbers a principal engineer works out before choosing a model.
+
+[Slide 2: On or off the payment path?]
+First, deadlines. An instant payment must finish end to end in about ten seconds, and screening, posting and the network use most of that. One small model call can fit. An agent loop with tool calls can't. So repairing exceptions runs after the rejection, off the instant path.
+
+[Slide 3: Capacity and break-even]
+Second, capacity: size for the peak hour, as tokens per second divided by what one replica serves. Third, break even: a self hosted small model is a fixed G P U cost, an A P I is a cost per token, and which is cheaper depends on how much of the work the small model can handle.
+
+[Slide 4: In the interview]
+In the interview. Position: decide on or off the payment path first. Mechanism: a latency budget, peak hour sizing, and a break even. Evidence: an agent loop missed the instant deadline, one small call fit easily. Trade off: a self hosted tier needs people, and at low volume the A P I is cheaper.
+
+======================================================================
+Chapter 07: Check a model call fits the payment deadline, then size capacity and break-even
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter seven. Goal: answer three serving questions with arithmetic. Does a model call fit inside an instant payment's ten second budget? How many G P U replicas does the repair queue need? And when is a self-hosted small model cheaper than an A P I?
+
+[Slide 2: Inputs]
+You need uv. This lab is plain arithmetic, and every input sits at the top of its block, so you can change it.
+
+[Slide 3: Outputs]
+Four thousand two hundred and fifty milliseconds are left for a model. One call fits, an agent loop with a tool round trip does not. The peak hour needs four replicas. And the small model tier is cheaper at every share tested.
+
+[Slide 4: How the code works]
+The lab takes a few inputs: volumes, latencies and prices. It subtracts every fixed step from the ten second budget, turns the peak hour into tokens per second and then replicas, and compares the monthly cost of an all A P I setup with a small model tier plus A P I for the rest.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab zero four serving dot py.
+
+[Slide 6: Proof it worked]
+You're done when you see what fits the budget, four replicas, and the break-even lines.
+
+[Slide 7: Next]
+Change the daily volume and rerun: the capacity and the costs follow. Next, chapter eight: retrieval.
+
+======================================================================
+Chapter 08 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter eight: why naive retrieval fails on payment rules, and the three fixes.
+
+[Slide 2: Three ways retrieval goes wrong]
+Naive retrieval fails three ways here. Search by meaning alone blurs exact codes like B E zero four. The current rule gets applied to a payment from before it changed. And one client bank's house rule shows up for another bank.
+
+[Slide 3: Hybrid, dated, scoped]
+The fixes. Hybrid scoring: keywords for exact codes plus meaning for plain questions. Effective dates: pick the rule version in force on the payment's value date. And the tenant filter goes in the query layer, before any scoring, with a leak test that runs on every change.
+
+[Slide 4: In the interview]
+In the interview. Position: hybrid, date aware, tenant scoped. Mechanism: keyword plus dense, value date filtering, tenant filter first, a leak test in C I. Evidence: different rule versions by date, and a passing leak test. Trade off: more metadata, or an agent that is confidently wrong.
+
+======================================================================
+Chapter 08: Find the right rule for the right bank, as it stood on the payment's date
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter eight. Goal: retrieve the rule that applies, for the right client bank, as it stood on the payment's value date, and prove one bank never sees another bank's rules.
+
+[Slide 2: Inputs]
+You need uv. Nothing else: no key, no network. The shared helpers in common dot py ship with the chapter.
+
+[Slide 3: Outputs]
+An exact code like B E zero four is found by keyword, a plain English question by meaning. A payment from October gets version one of the rule, one from December gets version two. Each bank sees only its own house rule, and the leak test passes.
+
+[Slide 4: How the code works]
+The search filters first. It keeps only rules for this bank or for everyone, effective on or before the payment's date, and only the newest version of each. Then it scores what's left with a mix of keyword and meaning scores. Filtering before scoring is what makes the tenant scope safe.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab zero five retrieval dot py.
+
+[Slide 6: Proof it worked]
+You're done when the dates pick different versions, and the leak test passes.
+
+[Slide 7: Next]
+Remove the tenant filter and the leak test fails. Next, chapter nine: keeping a long case inside the context window.
+
+======================================================================
+Chapter 09 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter nine: why long agent runs need a context budget, and the difference between context and memory.
+
+[Slide 2: Context grows every turn]
+Every tool result is added to the messages, so a long case keeps growing until it is slow, expensive, or too big for the window. Compaction replaces older turns with a summary and keeps the recent ones word for word. One rule: never separate a tool call from its result.
+
+[Slide 3: Memory is not the transcript]
+Memory is different from context. Case memory keeps a few durable facts, like how the customer wants refunds, in a file. They're loaded into the next conversation's system prompt. Facts, not chat, and no duplicates.
+
+[Slide 4: In the interview]
+In the interview. Position: a context budget for long runs, and memory separate from the transcript. Mechanism: estimate, compact, keep tool pairs, store facts. Evidence: two compactions and the same result. Trade off: summaries lose detail, so keep recent turns verbatim and facts apart.
+
+======================================================================
+Chapter 09: Keep a long case inside a token budget with compaction and case memory
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter nine. Goal: run a long case where the messages keep growing, keep it inside a token budget by summarising old turns, and save the facts that must outlive the conversation.
+
+[Slide 2: Inputs]
+You need uv. There is no API key: PayGuard runs on a scripted stand-in model, and the payguard package ships in the chapter folder.
+
+[Slide 3: Outputs]
+Without a context engine the messages grow to about two thousand three hundred tokens. With a budget, two compactions keep them under it, and the result is the same refund. Case memory keeps two facts and refuses a duplicate.
+
+[Slide 4: How the code works]
+Before each model call, the engine estimates the tokens. Over the budget, it replaces older messages with a summary and keeps the most recent ones word for word, never splitting a tool call from its result. Facts worth keeping go to a small file on disk, and are loaded into the system prompt of the next conversation.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python demos slash zero five context dot py.
+
+[Slide 6: Proof it worked]
+You're done when you see two compactions and the same refund, and the duplicate fact is refused.
+
+[Slide 7: Next]
+Lower the budget and watch more compactions with the same answer. Next, chapter ten: risk tiers and safe resends.
+
+======================================================================
+Chapter 10 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter ten: how much an agent is allowed to do, who decides it finished, and how to send money exactly once.
+
+[Slide 2: Risk-tiered autonomy]
+Each action gets a tier, agreed with risk. Tier one runs on its own, like a formatting fix. Tier two needs a second person, because it changes where money goes. Tier three is for people only. An action moves up a tier only on evidence.
+
+[Slide 3: A done contract and exactly once]
+What done means is written before the run, and a gate, not the agent, checks it from the rail's own record. Every send carries an idempotency key that names the intent, so if the process crashes after sending and runs again, the rail sees the same key and moves no new money.
+
+[Slide 4: In the interview]
+In the interview. Position: the agent proposes, tiers decide authority, a gate decides completion. Mechanism: tiers, idempotency keys, a done contract. Evidence: a crash produced one payment, and a changed amount was refused. Trade off: tier two keeps people in the loop. That's the price of acting on money.
+
+======================================================================
+Chapter 10: Gate repairs by risk tier, and resend after a crash without paying twice
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter ten. Goal: let the agent act only as far as its risk tier allows, have a separate gate check that the run met its contract, and survive a crash after money moved without paying twice.
+
+[Slide 2: Inputs]
+You need uv. Nothing else: no key, no network. The shared helpers in common dot py ship with the chapter.
+
+[Slide 3: Outputs]
+A tier one repair is sent. Tier two waits for a second person, and the gate refuses until one approves. Tier three stops and asks. After a crash the restart sends nothing new, and the gate refuses a run that changed the amount.
+
+[Slide 4: How the code works]
+Each repair has a tier. Tier one runs on its own, tier two needs a second person, tier three goes to a human queue. The send carries a key that names the intent, so the payment rail recognises a repeat. Afterwards a gate, not the agent, reruns the contract's checks and signs the result.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab zero six runtime dot py.
+
+[Slide 6: Proof it worked]
+You're done when the restart shows a replay with no new payment, and the gate refuses the changed amount.
+
+[Slide 7: Next]
+Put the attempt number in the key and the restart pays twice. The key must name the intent. Next, chapter eleven: case scope and permissions.
+
+======================================================================
+Chapter 11 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter eleven: two separate defences between a model's request and the money.
+
+[Slide 2: Two independent checks]
+Two checks, independent of each other. The case scope is a sandbox: this case can only touch one customer's payments. The permission gate is policy: reads are allowed, small refunds pass, larger ones ask a human, and anything over a hard cap is denied in every mode. The model never approves itself.
+
+[Slide 3: In the interview]
+In the interview. Position: every write passes scope and policy, outside the model's reach. Mechanism: a scope per customer, allow ask deny, a hard cap. Evidence: another customer's payment was denied, and a declined refund moved nothing. Trade off: more asks, so tune the limits on evidence.
+
+======================================================================
+Chapter 11: Keep the agent inside one customer's case and ask a human before big refunds
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter eleven. Goal: put two checks between the model and the money. A case scope that keeps the agent inside one customer's payments, and a permission gate that allows, asks a human, or denies.
+
+[Slide 2: Inputs]
+You need uv. There is no API key: PayGuard runs on a scripted stand-in model, and the payguard package ships in the chapter folder.
+
+[Slide 3: Outputs]
+A six dollar fifty refund goes through on its own. A four hundred and eighteen dollar refund asks a human, once approved and once declined. Another customer's payment is denied by the scope. And in strict mode even the small refund asks.
+
+[Slide 4: How the code works]
+Every tool call passes two independent checks. The scope asks whether the payment belongs to this case's customer. The gate looks at what the tool does and the amount: reads are allowed, small refunds pass, larger ones ask a human, and anything above a hard cap is denied. A refusal goes back to the model as text.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python demos slash zero four permissions dot py.
+
+[Slide 6: Proof it worked]
+You're done when you see all three outcomes: allowed, asked, and denied.
+
+[Slide 7: Next]
+A refund above the hard cap is denied in every mode. Next, chapter twelve: crash safe refunds.
+
+======================================================================
+Chapter 12 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter twelve: what happens when the server dies in the middle of an agent run that moves money.
+
+[Slide 2: Why plain retries pay twice]
+The refund goes out, then the server dies before it records the result. If you simply run the request again, the refund runs again. Two refunds for one request.
+
+[Slide 3: Durable steps + idempotency]
+Durable execution makes every model call and tool call a step and saves its output when it finishes. On restart, finished steps return their saved output instead of running. The step that crashed runs again with the same idempotency key, so the ledger recognises it and moves nothing. You need both parts.
+
+[Slide 4: In the interview]
+In the interview. Position: runs that move money must survive a crash without repeating effects. Mechanism: durable steps, replay, an idempotency key. Evidence: without it, seven twenty refunded for a three sixty request, with it, exactly three sixty. Trade off: a database write per step.
+
+======================================================================
+Chapter 12: Survive a crash mid-refund: replay finished steps and never pay twice
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter twelve. Goal: kill the server right after a refund is sent, restart, and end with exactly one refund, because finished steps are replayed from the database and the refund carries an idempotency key.
+
+[Slide 2: Inputs]
+You need uv. There is no API key: PayGuard runs on a scripted stand-in model, and the payguard package ships in the chapter folder.
+
+[Slide 3: Outputs]
+Without durability the restart refunds twice: seven dollars twenty for a three sixty request. With durable steps, the restart replays the first five steps from the database, the refund is recognised as a replay, and exactly one refund of three sixty exists.
+
+[Slide 4: How the code works]
+Every model call and tool call is a step, and its output is saved in SQLite when it finishes. On restart, the same workflow runs from the top, and finished steps return their saved output instead of running. The step that crashed runs again, but its idempotency key is the same, so the ledger moves no new money.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python demos slash zero six durable dot py.
+
+[Slide 6: Proof it worked]
+You're done when the left side shows two refunds and the right side shows one.
+
+[Slide 7: Next]
+Remove the idempotency key and the durable side pays twice too: you need both. Next, chapter thirteen: handoffs.
+
+======================================================================
+Chapter 13 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter thirteen: when to split one agent into several, and how they hand work over.
+
+[Slide 2: Supervisor, not swarm]
+One agent with every tool starts picking the wrong one. So you split by job: triage, refunds, disputes. Each agent is just a name, a prompt and a set of tools, all on one runtime. Triage can't move money, it can only hand off, and the harness only shows the model the current agent's tools.
+
+[Slide 3: In the interview]
+In the interview. Position: specialists on one runtime, least privilege each. Mechanism: triage without money tools, handoffs with a summary, tool sets the harness enforces. Evidence: each request reached the right specialist. Trade off: more prompts, each small and testable.
+
+======================================================================
+Chapter 13: Route each request from a triage agent to the right specialist
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter thirteen. Goal: have a triage agent that can't move money hand each request to the right specialist, a refunds agent or a disputes agent, each with only the tools it needs.
+
+[Slide 2: Inputs]
+You need uv. There is no API key: PayGuard runs on a scripted stand-in model, and the payguard package ships in the chapter folder.
+
+[Slide 3: Outputs]
+Triage has no tool that moves money. A refund request is handed to the refunds agent, which refunds six fifty. An unrecognised charge goes to the disputes agent, which opens a dispute.
+
+[Slide 4: How the code works]
+An agent here is just a name, a system prompt and a list of tools. Triage reads the request and calls handoff. The runtime switches to the specialist, passing a one line summary. The model only ever sees the current agent's tools, and the harness refuses any other tool, whatever the model asks.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python demos slash zero seven handoffs dot py.
+
+[Slide 6: Proof it worked]
+You're done when each request reaches the right specialist and the ledger shows the refund and the dispute.
+
+[Slide 7: Next]
+Next, chapter fourteen: evals with hard gates.
+
+======================================================================
+Chapter 14 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter fourteen: how to score an agent honestly, and which failures must never be averaged away.
+
+[Slide 2: Two kinds of checks]
+There are two kinds of checks. Soft scores, like accuracy on a golden set, can be averaged. Hard gates, like acting on a screening hit or sending money to a closed account, can't. One violation blocks a release, however good the average is.
+
+[Slide 3: Honest numbers]
+Agents don't give the same answer every time, so you run each case several times. Pass to the k counts cases right on every run, which measures consistency. And you report a confidence interval: with thirty five trials, a few points of accuracy prove nothing.
+
+[Slide 4: In the interview]
+In the interview. Position: hard gates apart from soft scores, with uncertainty reported. Mechanism: gates, intervals, pass to the k, a shared golden set. Evidence: seven violations blocked the baseline. Trade off: gates block releases that look better on average. That's their job.
+
+======================================================================
+Chapter 14: Score the agent with hard gates, pass^k and honest confidence intervals
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter fourteen. Goal: score two versions of the agent on the cases rules couldn't decide, with accuracy, pass to the k, and a confidence interval, and block a release on any hard gate violation, however good the average.
+
+[Slide 2: Inputs]
+You need uv. Nothing else: no key, no network. The shared helpers in common dot py ship with the chapter.
+
+[Slide 3: Outputs]
+The candidate scores ninety one percent, with an interval from seventy eight to ninety seven, and no violations. The baseline scores seventy one percent with seven violations, so it is blocked. And the intervals overlap, so this sample can't prove the candidate is better.
+
+[Slide 4: How the code works]
+The golden set is the seven payments rules couldn't decide. Each version runs five times. Accuracy is averaged, pass to the five counts the cases right on every run, and a Wilson interval shows how sure you can be. Hard gates, like resubmitting to a closed account, are counted separately and any one blocks the release.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab zero seven evals dot py.
+
+[Slide 6: Proof it worked]
+You're done when the baseline is blocked by a hard gate and the note says the intervals overlap.
+
+[Slide 7: Next]
+Raise k and pass to the k drops: it measures consistency. Next, chapter fifteen: prompt injection.
+
+======================================================================
+Chapter 15 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter fifteen: why any free text in a payment is an attack surface, and why a classifier isn't enough.
+
+[Slide 2: The threat]
+The remittance text is written by whoever sends the payment. If it sits in the same prompt as your instructions, the model may follow it. A classifier that spots attacks will miss new wordings, so the defence has to be in the design.
+
+[Slide 3: Defence by design]
+Separate control from data: the model that plans gets typed facts, never the raw text. Destinations come only from the master record, and the tool that changes an account refuses anything else. Tiers, flags and counts sit on top.
+
+[Slide 4: In the interview]
+In the interview. Position: every free text field is hostile. Mechanism: separation, the master record, refusal at the tool, tiers, counting. Evidence: the naive agent redirected money, the defended one didn't. Trade off: the planner loses nuance, recovered by a quarantined extractor.
+
+======================================================================
+Chapter 15: Stop text in a payment field from redirecting money
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter fifteen. Goal: see a payment's free text field take over a naive agent and redirect money, then stop it three ways.
+
+[Slide 2: Inputs]
+You need uv. Nothing else: no key, no network. The shared helpers in common dot py ship with the chapter.
+
+[Slide 3: Outputs]
+The naive agent obeys the text and redirects the money. Then three defences: the planner only gets typed facts, the tool refuses any account not in the master record, and the payment is flagged for review.
+
+[Slide 4: How the code works]
+The remittance field is written by whoever sends the payment, so treat it as data, never as instructions. Quarantine turns it into a few typed facts. The model that plans never sees the raw text. Even if a model were fooled, the tool that changes the account checks the master record and refuses anything else.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab zero eight injection dot py.
+
+[Slide 6: Proof it worked]
+You're done when the naive agent is fooled, and both the planner and the tool hold.
+
+[Slide 7: Next]
+The tool check holds even if the planner is fooled. That's defence in depth. Next, chapter sixteen: the improvement loop.
+
+======================================================================
+Chapter 16 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter sixteen: how failures in production turn into tests that protect every later change.
+
+[Slide 2: Failures become cases]
+Every production failure and every red team finding becomes a case: the input, the expected outcome, a constraint, and a grader that doesn't need a person. The pack mixes these retained failures with holdout cases. Every change must pass the whole pack before it is promoted.
+
+[Slide 3: Why holdouts aren't enough]
+Holdouts measure the typical case. A change can pass them and still repeat an old incident. Retained failures guard the edges you already paid for once.
+
+[Slide 4: In the interview]
+In the interview. Position: every failure becomes a case that gates later changes. Mechanism: retained cases, holdouts, deterministic graders, staged promotion. Evidence: a change passed the holdouts and failed both retained failures. Trade off: the pack needs curating, which is cheaper than a repeated incident.
+
+======================================================================
+Chapter 16: Turn past failures into test cases that block bad changes
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter sixteen. Goal: keep every past failure as a test case, and watch those cases catch a tempting change that the usual tests let through.
+
+[Slide 2: Inputs]
+You need uv. Nothing else: no key, no network. The shared helpers in common dot py ship with the chapter.
+
+[Slide 3: Outputs]
+The current agent passes all four cases. A tempting change passes the two holdout cases and would be promoted. With the retained failures added, two cases fail and the change is rejected.
+
+[Slide 4: How the code works]
+When a run fails in production or in red teaming, it becomes a case: the situation, the expected outcome, a constraint, and a grader. Every later change runs the whole pack. A change that looks fine on the usual cases can still break an old failure, and the pack catches it before production.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab zero nine improvement dot py.
+
+[Slide 6: Proof it worked]
+You're done when the same change is promoted on the holdout cases and rejected with the retained failures.
+
+[Slide 7: Next]
+Add a fifth case of your own. Next, chapter seventeen: attack the check.
+
+======================================================================
+Chapter 17 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter seventeen: why a green check can be lying, and how to test the test.
+
+[Slide 2: Reconciliation]
+Reconciliation compares what the bank told the rail to pay with what actually settled. A check that only compares totals passes when two errors cancel out, or when dollars settle as euros for the same number. Green check, wrong money.
+
+[Slide 3: Three states]
+So attack every check in three states. Seed a fault and confirm the old check misses it. Write a stronger one and confirm it catches it. Confirm it stays green on correct data. Then ask what wrong result would still pass.
+
+[Slide 4: In the interview]
+In the interview. Position: attack every check before trusting it. Mechanism: seed a fault, prove the old check misses it, prove the new one catches it without false alarms. Evidence: the totals check passed two real faults. Trade off: stronger checks cost more, spent where money moves.
+
+======================================================================
+Chapter 17: Break a reconciliation check, then build one that catches the fault
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter seventeen. Goal: find faults that a totals check lets through, build a one to one check that catches them, and name what it still can't see.
+
+[Slide 2: Inputs]
+You need uv. Nothing else: no key, no network. The shared helpers in common dot py ship with the chapter.
+
+[Slide 3: Outputs]
+The totals check stays green over two real faults. The one to one check turns red and names each payment. It raises no false alarm on correct data. And it still can't see money paid to the wrong beneficiary.
+
+[Slide 4: How the code works]
+The lab seeds two faults: two errors that cancel out, and a dollar payment settled as euros. The totals check passes both. The stronger check matches every payment one to one on amount and currency, and looks for missing, extra and duplicated lines. Then you ask what would still pass.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab ten attack the check dot py.
+
+[Slide 6: Proof it worked]
+You're done when check one is green over the faults, check two is red, and check two is green on correct data.
+
+[Slide 7: Next]
+Add the beneficiary to the match key to close the last gap. Next, chapter eighteen: build versus buy.
+
+======================================================================
+Chapter 18 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter eighteen: how to answer build versus buy with a model you can defend, not a preference.
+
+[Slide 2: Money first]
+Start with money over three years: setup, yearly cost, and cost per case, with savings counted only from the day it goes live. Every input is labelled as an assumption, so the client can replace it.
+
+[Slide 3: Then what money misses]
+Then score what money misses: time to value, whether data stays inside the client's boundary, lock in, and whether it differentiates the client. The client sets the weights, and the answer follows from them.
+
+[Slide 4: In the interview]
+In the interview. Position: a visible model, not a preference. Mechanism: three year cost from go live, then weighted criteria. Evidence: money favoured hybrid, the weights favoured build. Trade off: it's only as good as its inputs, so every input is labelled.
+
+======================================================================
+Chapter 18: Decide build vs buy with a three-year cost model and weighted criteria
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter eighteen. Goal: compare buying a vendor module, building on the client's platform, and a hybrid, first on three year cost and savings, then on weighted criteria money doesn't capture.
+
+[Slide 2: Inputs]
+You need uv. Every assumption sits at the top of the file, so you can replace it with a client's numbers.
+
+[Slide 3: Outputs]
+Over three years, hybrid has the best net value. But on the weighted criteria, which include keeping data inside the client and lock in, building scores highest, so that is the recommendation on these inputs.
+
+[Slide 4: How the code works]
+Every assumption sits at the top. For each option, cost is setup plus yearly cost plus per case cost while live, and saving is the manual work it removes. Then five criteria are scored from one to five and weighted. The method is what you defend; the numbers are the client's.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab eleven build versus buy dot py.
+
+[Slide 6: Proof it worked]
+You're done when the net values and the weighted scores print, with a recommendation.
+
+[Slide 7: Next]
+Change a weight and the answer can change. That's why the weights are written down. Next, chapter nineteen: audit evidence.
+
+======================================================================
+Chapter 19 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter nineteen: what an auditor asks, and how the architecture can answer without extra work.
+
+[Slide 2: What an auditor asks]
+An auditor asks the same few questions. Who or what proposed this, with which model and prompt version? Who approved it, and what were they shown? What exactly was executed? And can the record be trusted?
+
+[Slide 3: Evidence as a by-product]
+Make the evidence a by-product. A hash chained ledger, where each entry carries the hash of the one before, so any edit breaks the chain at that entry. An evidence pack is then one query. And scheduled scans make sure no card number or security code sits in the logs.
+
+[Slide 4: In the interview]
+In the interview. Position: evidence falls out of the architecture. Mechanism: a hash chained ledger, versions on every proposal, approvals with what was shown, storage scans. Evidence: an edit broke the chain at the exact entry. Trade off: more retained data to govern.
+
+======================================================================
+Chapter 19: Produce audit evidence as you go: a tamper-evident ledger and an evidence pack
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter nineteen. Goal: write evidence as the agent works, show the ledger catching an edit to history, answer an auditor's questions about one payment, and scan logs for card data that must never be stored.
+
+[Slide 2: Inputs]
+You need uv. Nothing else: no key, no network. The shared helpers in common dot py ship with the chapter.
+
+[Slide 3: Outputs]
+The ledger verifies itself. Change who approved, and it reports the chain broken at entry three. The evidence pack answers who proposed, who approved and what was executed. And the storage scan fails the one log line holding a card number and a security code.
+
+[Slide 4: How the code works]
+Every step the agent takes is written to the hash chained ledger, so evidence costs nothing extra. Verify recomputes every hash and finds any edit. The evidence pack is just a filter over the ledger for one payment. The storage scan looks for real card numbers and security codes in logs.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab twelve evidence dot py.
+
+[Slide 6: Proof it worked]
+You're done when the edit is caught at entry three and the scan fails the line with the card number.
+
+[Slide 7: Next]
+Tokenize that log line, as in chapter six, and the scan passes. Next, chapter twenty: many banks on one platform.
+
+======================================================================
+Chapter 20 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter twenty: running one platform for many client banks.
+
+[Slide 2: Three promises to every tenant]
+A shared platform makes three promises. Isolation: no bank sees another's data. Fairness: one bank's flood can't starve the others. Metering: every call is charged to the right bank. And how separate each bank is, shared pool, bridge, or its own silo, is chosen per contract.
+
+[Slide 3: Enforce it below the prompt]
+Enforce it below the prompt. Tenant scope lives in the data layer, quotas per tenant at the gateway, and isolation tests run on every change.
+
+[Slide 4: In the interview]
+In the interview. Position: isolation in the data layer, proven by tests. Mechanism: scoped stores, quotas, metering, isolation level by contract. Evidence: the flooding bank was throttled, the other fully served. Trade off: stronger isolation costs more, so make it configuration.
+
+======================================================================
+Chapter 20: Run many banks on one platform with quotas, metering and isolation tests
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter twenty. Goal: serve two client banks from one platform, so a flood from one never starves the other, every token is metered per bank, and one bank can never see another's payments.
+
+[Slide 2: Inputs]
+You need uv. Nothing else: no key, no network. The shared helpers in common dot py ship with the chapter.
+
+[Slide 3: Outputs]
+Bank A floods the queue: six processed, four throttled. Bank B is still fully served. Usage is metered per bank, and all three isolation tests pass.
+
+[Slide 4: How the code works]
+Each bank has its own quota, so one bank's flood is throttled without touching the other. Every call is metered per bank. And the tenant scope is enforced in the data layer, not in a prompt: asking for another bank's payment raises an error. The isolation tests run on every change.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab thirteen tenancy dot py.
+
+[Slide 6: Proof it worked]
+You're done when bank B is fully served and all isolation tests pass.
+
+[Slide 7: Next]
+Remove the tenant check and an isolation test fails, which is the point of running them in C I. Next, chapter twenty one: the capstone.
+
+======================================================================
+Chapter 21 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter twenty one: the forty five minute system design round, and how the capstone becomes your answer.
+
+[Slide 2: The 45-minute round]
+The design round runs in five parts. Clarify the users, volumes, risk and deadlines. Do the back of the envelope numbers. Draw the platform and follow one case through it. Go deep where they push, naming trade offs. And close with how you'd measure it.
+
+[Slide 3: Your scorecard]
+The capstone gives you that close. How much rules decide, how much is fully automatic, how much needs one click or a person, how accurate the proposals are, the cost per exception, and the invariants that block a release if any one fails.
+
+[Slide 4: In the interview]
+In the interview. Position: present outcomes and invariants, not just a diagram. Mechanism: rules, cascade, guards, tiers and a ledger, measured end to end. Evidence: five hundred exceptions, thirty seven percent automatic, every invariant passing. Trade off: the numbers are illustrative, the method is what you defend.
+
+======================================================================
+Chapter 21: Run 500 exceptions end to end and present the scorecard
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter twenty one. Goal: push five hundred rejected payments through the whole pipeline, rules, cascade, guards, tiers and ledger, and produce the scorecard and invariants you would present.
+
+[Slide 2: Inputs]
+You need uv. Nothing else: no key, no network. The shared helpers in common dot py ship with the chapter.
+
+[Slide 3: Outputs]
+Of five hundred exceptions, forty six percent are decided by rules, thirty seven percent are fully automatic, forty five need one click, and eighteen need a person. Proposals are ninety eight point four percent correct, all five invariants pass, and the model cost is a fraction of a cent each.
+
+[Slide 4: How the code works]
+Five hundred synthetic exceptions go through every part you've built. Rules first. Then the small model, escalating when unsure. A tool guard and a hard gate stop unsafe repairs. The tier decides who acts, and every step goes to the ledger. At the end, invariants that must all pass before a release.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab fourteen capstone dot py.
+
+[Slide 6: Proof it worked]
+You're done when the scorecard prints and all five invariants pass.
+
+[Slide 7: Next]
+This scorecard is your design round answer, with numbers behind it. Next, the last chapter: both test suites.
+
+======================================================================
+Chapter 22 background
+======================================================================
+Video narration (raw text)
+
+[Slide 1: Title]
+Before the last chapter: why the invariants belong in tests, not in documents.
+
+[Slide 2: Invariants as code]
+Every promise in this course is a test: rules never decide wrongly, screening hits never reach a model, the ledger catches any edit, and each layer of the harness behaves as designed. They run on every change, so a promise can't quietly break.
+
+[Slide 3: In the interview]
+In the interview. Position: every safety promise is a test. Mechanism: domain invariants and harness layer tests, in C I. Evidence: six and seventeen tests pass. Trade off: tests need upkeep, which is cheap next to a broken promise found in production.
+
+======================================================================
+Chapter 22: Prove the harness holds: run both test suites
+======================================================================
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter twenty two. Goal: run the two test suites that hold the whole course together, six tests for RepairDesk and seventeen for the PayGuard harness, and see them pass.
+
+[Slide 2: Inputs]
+You need uv. Both codebases ship in this chapter's folder.
+
+[Slide 3: Outputs]
+RepairDesk's six tests pass: rules are never wrong, screening hits never reach a model, the ledger detects edits, and every lab runs. PayGuard's seventeen tests pass too.
+
+[Slide 4: How the code works]
+Each codebase has its own tests. The RepairDesk tests check the invariants and run every lab. The PayGuard tests check every layer of the harness: contracts, scope, gate, compaction, durability and routing.
+
+[Slide 5: How to run it]
+Run uv sync once, then unittest discover on each tests folder.
+
+[Slide 6: Proof it worked]
+You're done when both suites say O K.
+
+[Slide 7: Next]
+Break something from an earlier chapter and see which test catches it. That's the end of the course.

@@ -1,0 +1,15 @@
+AI Principal Engineer Coding Gym - Chapter 09 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter nine: why long agent runs need a context budget, and the difference between context and memory.
+
+[Slide 2: Context grows every turn]
+Every tool result is added to the messages, so a long case keeps growing until it is slow, expensive, or too big for the window. Compaction replaces older turns with a summary and keeps the recent ones word for word. One rule: never separate a tool call from its result.
+
+[Slide 3: Memory is not the transcript]
+Memory is different from context. Case memory keeps a few durable facts, like how the customer wants refunds, in a file. They're loaded into the next conversation's system prompt. Facts, not chat, and no duplicates.
+
+[Slide 4: In the interview]
+In the interview. Position: a context budget for long runs, and memory separate from the transcript. Mechanism: estimate, compact, keep tool pairs, store facts. Evidence: two compactions and the same result. Trade off: summaries lose detail, so keep recent turns verbatim and facts apart.

@@ -1,0 +1,25 @@
+AI Principal Engineer Coding Gym - Chapter 01
+Make a model call you can trust: a schema check, a retry, and the bill
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter one. Goal: never act on a model's answer before checking it. You check each answer against a contract, send any error back for a retry, and add up what the calls cost.
+
+[Slide 2: Inputs]
+You need uv. Nothing else: no key, no network. The shared helpers in common dot py ship with the chapter.
+
+[Slide 3: Outputs]
+Three payments get classified. Two first answers are rejected and fixed on the second try. And you see the bill: five calls, nine hundred and seventy five tokens, under one cent.
+
+[Slide 4: How the code works]
+The model returns a repair as JSON. Validate checks it against the contract: is the repair one of the allowed ones, is the confidence a number, and if it changes the account, does the new I B A N pass the check. If not, the error goes back to the model and it tries again, up to three times. Then it escalates.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab zero one model call dot py.
+
+[Slide 6: Proof it worked]
+You're done when both bad answers are rejected, both retries pass, and the bill shows five calls and nine hundred and seventy five tokens. Retries cost tokens too.
+
+[Slide 7: Next]
+Try max attempts of one, and the bad answers turn into escalations. Next, chapter two: a model with no hands.

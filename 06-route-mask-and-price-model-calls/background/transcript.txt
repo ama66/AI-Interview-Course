@@ -1,0 +1,15 @@
+AI Principal Engineer Coding Gym - Chapter 06 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter six: why every model call should pass through one gateway, and what it does there.
+
+[Slide 2: Why one gateway]
+The gateway is the one seam between every application and every model. It enforces the data class before it looks at cost, so card data never goes to an external model. Routing, cascades, quotas and logging live in one place, and you can switch models without touching the apps.
+
+[Slide 3: Tokenize, cascade, price]
+Three jobs in this chapter. Tokenize: replace card numbers and account numbers with tokens before any external call. Cascade: try the small cheap model first and escalate only when its confidence is low. Price: divide the model spend by the repairs it got right.
+
+[Slide 4: In the interview]
+In the interview. Position: one gateway, data class before cost. Mechanism: classify, tokenize, small model first, log every call. Evidence: the small model handled five of seven alone and card data had one route. Trade off: an extra hop and a team, or else policy gets rebuilt in every app.

@@ -1,0 +1,6 @@
+[project]
+name = "ch00-measure-the-queue"
+version = "0.1.0"
+description = "Chapter 00: measure the exception queue, and what plain rules fix before any AI"
+requires-python = ">=3.12"
+dependencies = []

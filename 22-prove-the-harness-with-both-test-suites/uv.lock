@@ -1,0 +1,8 @@
+version = 1
+revision = 3
+requires-python = ">=3.12"
+
+[[package]]
+name = "ch22-prove-the-harness-with-both-test-suites"
+version = "0.1.0"
+source = { virtual = "." }

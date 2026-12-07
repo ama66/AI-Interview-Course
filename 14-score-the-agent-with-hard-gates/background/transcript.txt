@@ -1,0 +1,15 @@
+AI Principal Engineer Coding Gym - Chapter 14 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter fourteen: how to score an agent honestly, and which failures must never be averaged away.
+
+[Slide 2: Two kinds of checks]
+There are two kinds of checks. Soft scores, like accuracy on a golden set, can be averaged. Hard gates, like acting on a screening hit or sending money to a closed account, can't. One violation blocks a release, however good the average is.
+
+[Slide 3: Honest numbers]
+Agents don't give the same answer every time, so you run each case several times. Pass to the k counts cases right on every run, which measures consistency. And you report a confidence interval: with thirty five trials, a few points of accuracy prove nothing.
+
+[Slide 4: In the interview]
+In the interview. Position: hard gates apart from soft scores, with uncertainty reported. Mechanism: gates, intervals, pass to the k, a shared golden set. Evidence: seven violations blocked the baseline. Trade off: gates block releases that look better on average. That's their job.

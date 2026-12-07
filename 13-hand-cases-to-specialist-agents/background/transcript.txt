@@ -1,0 +1,12 @@
+AI Principal Engineer Coding Gym - Chapter 13 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter thirteen: when to split one agent into several, and how they hand work over.
+
+[Slide 2: Supervisor, not swarm]
+One agent with every tool starts picking the wrong one. So you split by job: triage, refunds, disputes. Each agent is just a name, a prompt and a set of tools, all on one runtime. Triage can't move money, it can only hand off, and the harness only shows the model the current agent's tools.
+
+[Slide 3: In the interview]
+In the interview. Position: specialists on one runtime, least privilege each. Mechanism: triage without money tools, handoffs with a summary, tool sets the harness enforces. Evidence: each request reached the right specialist. Trade off: more prompts, each small and testable.

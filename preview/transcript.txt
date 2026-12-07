@@ -1,0 +1,45 @@
+AI Principal Engineer Coding Gym - Course preview
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Welcome to the A I Principal Engineer Coding Gym. This course gets you ready for the A I principal engineer interview by doing, not by reading. You build a working system one piece at a time, you run every piece yourself, and you learn to explain each piece the way an interviewer wants to hear it.
+
+[Slide 2: What the interview tests]
+A principal A I engineer is not judged on one clever model. The interview asks four things. Can you design a platform that many teams build on? Can you make A I safe in places where money moves? Can you put numbers on cost, speed and quality? And can you explain the trade offs in plain words? Every chapter in this course practises at least one of these.
+
+[Slide 3: One case]
+The whole course uses one case. A bank's payment operations team sends payments every day, and some come back rejected. Someone has to fix each one, send the money back, or pass it to a specialist. You build an A I helper for that queue, and the checks around it that keep money safe. Using one case means every new idea builds on the last.
+
+[Slide 4: How a rejected payment is handled]
+Here is the flow you'll work with. A payment goes out. The other bank rejects it with a reason code, like wrong account number or closed account. It waits in a queue. Someone fixes it, returns the money, or escalates it, and every step is recorded. Your A I helper proposes the fix. Checks in code, and people for risky cases, decide what actually happens.
+
+[Slide 5: Four promises]
+Because money moves, the system has to keep four promises. Never pay twice, even if a server crashes. Never send money to an account that isn't the right one. A person approves anything risky. And every step is on record, in a way that can't be quietly changed. Most of the course is about keeping these four promises, and showing that you do.
+
+[Slide 6: The map]
+There are twenty three chapters in five weeks. They combine every lab of the A I Principal Engineer Prep course, the payments labs, with every demo of the PayGuard course. Each week builds on the one before. Here is what each chapter builds, and the skill it gives you.
+
+[Slide 7: Week 1]
+Week one starts with the basics. You measure the queue before using any A I, because a principal engineer measures before building. You make a model call you can trust, by checking its answer in code. You see that a model on its own can't look anything up, then you give it one tool and let it work in steps, and you put the business rules into the tools so the model can't skip them. You finish by following one payment through every layer, which is how you'll explain a platform in the interview.
+
+[Slide 8: Week 2]
+Week two is about cost, speed and the right facts. You hide card numbers before any outside model sees them, and use the cheap model first. You work out whether a model fits a payment's deadline, and how many servers you need. You make sure the model gets the right rule for the right bank on the right date. And you keep long cases affordable by summarising old steps. These are the numbers you'll be asked to defend.
+
+[Slide 9: Week 3]
+Week three is about control. You decide what the A I may do alone and what needs a person, and you make resends safe. You limit each case to one customer and ask a human before big refunds. You crash the system in the middle of a refund and show it never pays twice. And you split the work between a front desk and specialists, without giving anyone more access than they need.
+
+[Slide 10: Week 4]
+Week four is about trust. You score the A I with limits that can never be broken, and report results honestly. You stop text written by an outsider from redirecting money. You turn every failure into a test that blocks the next bad change. And you break your own checks before trusting them. Interviewers look for exactly this habit.
+
+[Slide 11: Week 5]
+Week five is running it in a real business. You decide build versus buy with numbers, not opinion. You make audits easy by recording evidence as you go. You serve many banks from one platform safely. You run five hundred cases and present the results as a scorecard. And you finish with the tests that prove every promise holds.
+
+[Slide 12: How every chapter works]
+Every chapter has the same shape. First a short background video on the idea, which ends with how to say it in the interview, in four parts: your position, how it works, your evidence, and the trade off. Then the lesson video: the goal, what you need, and what you get. Then you run the code and see the real output. Last, a short video on how the main file works.
+
+[Slide 13: By the end]
+By the end you will have run every piece of a safe A I system for payments. You'll have numbers you can defend on cost, speed and quality. And for each interview topic you'll have a short story from your own runs: your position, how it works, the evidence, and the trade off.
+
+[Slide 14: What you need]
+All you need is uv, which sets up Python for each chapter. There are no A P I keys, no Docker and no internet needed. The code runs on a stand in model that gives the same answers every time. Every chapter ships its own code, so you can start anywhere. Begin with chapter zero's background video.

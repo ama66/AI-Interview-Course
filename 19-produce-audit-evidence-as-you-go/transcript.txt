@@ -1,0 +1,25 @@
+AI Principal Engineer Coding Gym - Chapter 19
+Produce audit evidence as you go: a tamper-evident ledger and an evidence pack
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter nineteen. Goal: write evidence as the agent works, show the ledger catching an edit to history, answer an auditor's questions about one payment, and scan logs for card data that must never be stored.
+
+[Slide 2: Inputs]
+You need uv. Nothing else: no key, no network. The shared helpers in common dot py ship with the chapter.
+
+[Slide 3: Outputs]
+The ledger verifies itself. Change who approved, and it reports the chain broken at entry three. The evidence pack answers who proposed, who approved and what was executed. And the storage scan fails the one log line holding a card number and a security code.
+
+[Slide 4: How the code works]
+Every step the agent takes is written to the hash chained ledger, so evidence costs nothing extra. Verify recomputes every hash and finds any edit. The evidence pack is just a filter over the ledger for one payment. The storage scan looks for real card numbers and security codes in logs.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab twelve evidence dot py.
+
+[Slide 6: Proof it worked]
+You're done when the edit is caught at entry three and the scan fails the line with the card number.
+
+[Slide 7: Next]
+Tokenize that log line, as in chapter six, and the scan passes. Next, chapter twenty: many banks on one platform.

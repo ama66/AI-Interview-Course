@@ -1,0 +1,5 @@
+[project]
+name = "ch21-run-500-exceptions-with-a-scorecard"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []

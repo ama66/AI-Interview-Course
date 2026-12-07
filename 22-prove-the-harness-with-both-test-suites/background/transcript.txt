@@ -1,0 +1,12 @@
+AI Principal Engineer Coding Gym - Chapter 22 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before the last chapter: why the invariants belong in tests, not in documents.
+
+[Slide 2: Invariants as code]
+Every promise in this course is a test: rules never decide wrongly, screening hits never reach a model, the ledger catches any edit, and each layer of the harness behaves as designed. They run on every change, so a promise can't quietly break.
+
+[Slide 3: In the interview]
+In the interview. Position: every safety promise is a test. Mechanism: domain invariants and harness layer tests, in C I. Evidence: six and seventeen tests pass. Trade off: tests need upkeep, which is cheap next to a broken promise found in production.

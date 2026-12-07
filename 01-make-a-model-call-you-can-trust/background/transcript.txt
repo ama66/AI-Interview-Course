@@ -1,0 +1,15 @@
+AI Principal Engineer Coding Gym - Chapter 01 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter one: what a model call costs, and why you never act on its raw output.
+
+[Slide 2: A model call, in practice]
+A model call is messages in and text out, billed per token both ways. The answer can still be malformed, or name an action that doesn't exist, even when you ask for a schema. So you ask for J S O N with fixed fields, and you check it in your own code.
+
+[Slide 3: Check, retry, fall back]
+The check knows the domain: the action must be from a fixed list, the confidence a number, and a new account number must pass the I B A N check. On failure, the error goes back to the model for one or two retries. After that, a person decides. And every call is counted, because retries cost money too.
+
+[Slide 4: In the interview]
+In the interview. Position: nothing acts on raw model output, only on output that passed a contract. Mechanism: fixed actions, domain validators, a capped retry, and a human fallback. Evidence: in the lab, two of three first answers were invalid and both were caught. Trade off: retries cost time and money, so you cap them and track the validity rate.

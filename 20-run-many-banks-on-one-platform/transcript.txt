@@ -1,0 +1,25 @@
+AI Principal Engineer Coding Gym - Chapter 20
+Run many banks on one platform with quotas, metering and isolation tests
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter twenty. Goal: serve two client banks from one platform, so a flood from one never starves the other, every token is metered per bank, and one bank can never see another's payments.
+
+[Slide 2: Inputs]
+You need uv. Nothing else: no key, no network. The shared helpers in common dot py ship with the chapter.
+
+[Slide 3: Outputs]
+Bank A floods the queue: six processed, four throttled. Bank B is still fully served. Usage is metered per bank, and all three isolation tests pass.
+
+[Slide 4: How the code works]
+Each bank has its own quota, so one bank's flood is throttled without touching the other. Every call is metered per bank. And the tenant scope is enforced in the data layer, not in a prompt: asking for another bank's payment raises an error. The isolation tests run on every change.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab thirteen tenancy dot py.
+
+[Slide 6: Proof it worked]
+You're done when bank B is fully served and all isolation tests pass.
+
+[Slide 7: Next]
+Remove the tenant check and an isolation test fails, which is the point of running them in C I. Next, chapter twenty one: the capstone.

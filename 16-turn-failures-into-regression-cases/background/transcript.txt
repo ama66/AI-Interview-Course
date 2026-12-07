@@ -1,0 +1,15 @@
+AI Principal Engineer Coding Gym - Chapter 16 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter sixteen: how failures in production turn into tests that protect every later change.
+
+[Slide 2: Failures become cases]
+Every production failure and every red team finding becomes a case: the input, the expected outcome, a constraint, and a grader that doesn't need a person. The pack mixes these retained failures with holdout cases. Every change must pass the whole pack before it is promoted.
+
+[Slide 3: Why holdouts aren't enough]
+Holdouts measure the typical case. A change can pass them and still repeat an old incident. Retained failures guard the edges you already paid for once.
+
+[Slide 4: In the interview]
+In the interview. Position: every failure becomes a case that gates later changes. Mechanism: retained cases, holdouts, deterministic graders, staged promotion. Evidence: a change passed the holdouts and failed both retained failures. Trade off: the pack needs curating, which is cheaper than a repeated incident.

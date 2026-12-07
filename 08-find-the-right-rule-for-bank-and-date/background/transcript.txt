@@ -1,0 +1,15 @@
+AI Principal Engineer Coding Gym - Chapter 08 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter eight: why naive retrieval fails on payment rules, and the three fixes.
+
+[Slide 2: Three ways retrieval goes wrong]
+Naive retrieval fails three ways here. Search by meaning alone blurs exact codes like B E zero four. The current rule gets applied to a payment from before it changed. And one client bank's house rule shows up for another bank.
+
+[Slide 3: Hybrid, dated, scoped]
+The fixes. Hybrid scoring: keywords for exact codes plus meaning for plain questions. Effective dates: pick the rule version in force on the payment's value date. And the tenant filter goes in the query layer, before any scoring, with a leak test that runs on every change.
+
+[Slide 4: In the interview]
+In the interview. Position: hybrid, date aware, tenant scoped. Mechanism: keyword plus dense, value date filtering, tenant filter first, a leak test in C I. Evidence: different rule versions by date, and a passing leak test. Trade off: more metadata, or an agent that is confidently wrong.

@@ -1,0 +1,15 @@
+AI Principal Engineer Coding Gym - Chapter 18 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter eighteen: how to answer build versus buy with a model you can defend, not a preference.
+
+[Slide 2: Money first]
+Start with money over three years: setup, yearly cost, and cost per case, with savings counted only from the day it goes live. Every input is labelled as an assumption, so the client can replace it.
+
+[Slide 3: Then what money misses]
+Then score what money misses: time to value, whether data stays inside the client's boundary, lock in, and whether it differentiates the client. The client sets the weights, and the answer follows from them.
+
+[Slide 4: In the interview]
+In the interview. Position: a visible model, not a preference. Mechanism: three year cost from go live, then weighted criteria. Evidence: money favoured hybrid, the weights favoured build. Trade off: it's only as good as its inputs, so every input is labelled.

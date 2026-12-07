@@ -1,0 +1,25 @@
+AI Principal Engineer Coding Gym - Chapter 11
+Keep the agent inside one customer's case and ask a human before big refunds
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter eleven. Goal: put two checks between the model and the money. A case scope that keeps the agent inside one customer's payments, and a permission gate that allows, asks a human, or denies.
+
+[Slide 2: Inputs]
+You need uv. There is no API key: PayGuard runs on a scripted stand-in model, and the payguard package ships in the chapter folder.
+
+[Slide 3: Outputs]
+A six dollar fifty refund goes through on its own. A four hundred and eighteen dollar refund asks a human, once approved and once declined. Another customer's payment is denied by the scope. And in strict mode even the small refund asks.
+
+[Slide 4: How the code works]
+Every tool call passes two independent checks. The scope asks whether the payment belongs to this case's customer. The gate looks at what the tool does and the amount: reads are allowed, small refunds pass, larger ones ask a human, and anything above a hard cap is denied. A refusal goes back to the model as text.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python demos slash zero four permissions dot py.
+
+[Slide 6: Proof it worked]
+You're done when you see all three outcomes: allowed, asked, and denied.
+
+[Slide 7: Next]
+A refund above the hard cap is denied in every mode. Next, chapter twelve: crash safe refunds.

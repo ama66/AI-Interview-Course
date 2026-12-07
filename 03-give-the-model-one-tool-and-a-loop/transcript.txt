@@ -1,0 +1,25 @@
+AI Principal Engineer Coding Gym - Chapter 03
+Give the model one tool and a loop, and get a real answer
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter three. Goal: give the model one tool, lookup payment, and a loop around it. The model asks, your code acts, and the answer is now real.
+
+[Slide 2: Inputs]
+You need uv. There is no API key: PayGuard runs on a scripted stand-in model, and the payguard package ships in the chapter folder.
+
+[Slide 3: Outputs]
+In turn one the model asks for lookup payment. The harness runs it and returns the record. In turn two the model answers with the real status.
+
+[Slide 4: How the code works]
+The loop is the whole idea of an agent. Call the model. If it asks for a tool, the harness runs the tool, not the model. The result is added to the messages and the model is called again. When the model answers without a tool call, the loop ends.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python demos slash zero two agent loop dot py.
+
+[Slide 6: Proof it worked]
+You're done when turn two gives the real merchant, amount and status.
+
+[Slide 7: Next]
+Notice the model never runs anything. The harness does. Next, chapter four: tools as contracts.

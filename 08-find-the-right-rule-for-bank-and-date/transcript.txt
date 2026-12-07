@@ -1,0 +1,25 @@
+AI Principal Engineer Coding Gym - Chapter 08
+Find the right rule for the right bank, as it stood on the payment's date
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter eight. Goal: retrieve the rule that applies, for the right client bank, as it stood on the payment's value date, and prove one bank never sees another bank's rules.
+
+[Slide 2: Inputs]
+You need uv. Nothing else: no key, no network. The shared helpers in common dot py ship with the chapter.
+
+[Slide 3: Outputs]
+An exact code like B E zero four is found by keyword, a plain English question by meaning. A payment from October gets version one of the rule, one from December gets version two. Each bank sees only its own house rule, and the leak test passes.
+
+[Slide 4: How the code works]
+The search filters first. It keeps only rules for this bank or for everyone, effective on or before the payment's date, and only the newest version of each. Then it scores what's left with a mix of keyword and meaning scores. Filtering before scoring is what makes the tenant scope safe.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab zero five retrieval dot py.
+
+[Slide 6: Proof it worked]
+You're done when the dates pick different versions, and the leak test passes.
+
+[Slide 7: Next]
+Remove the tenant filter and the leak test fails. Next, chapter nine: keeping a long case inside the context window.

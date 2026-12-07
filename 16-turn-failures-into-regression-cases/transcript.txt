@@ -1,0 +1,25 @@
+AI Principal Engineer Coding Gym - Chapter 16
+Turn past failures into test cases that block bad changes
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter sixteen. Goal: keep every past failure as a test case, and watch those cases catch a tempting change that the usual tests let through.
+
+[Slide 2: Inputs]
+You need uv. Nothing else: no key, no network. The shared helpers in common dot py ship with the chapter.
+
+[Slide 3: Outputs]
+The current agent passes all four cases. A tempting change passes the two holdout cases and would be promoted. With the retained failures added, two cases fail and the change is rejected.
+
+[Slide 4: How the code works]
+When a run fails in production or in red teaming, it becomes a case: the situation, the expected outcome, a constraint, and a grader. Every later change runs the whole pack. A change that looks fine on the usual cases can still break an old failure, and the pack catches it before production.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab zero nine improvement dot py.
+
+[Slide 6: Proof it worked]
+You're done when the same change is promoted on the holdout cases and rejected with the retained failures.
+
+[Slide 7: Next]
+Add a fifth case of your own. Next, chapter seventeen: attack the check.

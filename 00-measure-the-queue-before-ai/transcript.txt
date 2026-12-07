@@ -1,0 +1,25 @@
+AI Principal Engineer Coding Gym - Chapter 00
+Measure the payment exception queue, and what plain rules fix before any AI
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter zero. Goal: look at this morning's queue of rejected payments, and measure how many of them plain code can fix with certainty, before any A I is involved.
+
+[Slide 2: Inputs]
+You need uv. That's all. There is no API key, no network and no Docker in this course. The twelve rejected payments live in common dot py.
+
+[Slide 3: Outputs]
+You get the queue printed, two checks that are plain arithmetic, and the count that matters: five of twelve are decided by rules, all correctly. Seven are left, worth fifty six thousand five hundred and eighty euros.
+
+[Slide 4: How the code works]
+Here is how it works. Common dot py holds twelve rejected payments, each with a real I S O twenty twenty two reason code. The lab checks account numbers and bank codes with plain arithmetic, then runs rule based on each payment. Rules only decide when they are certain. Whatever is left is the work an agent would have to do. That number is your baseline.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab zero zero baseline dot py.
+
+[Slide 6: Proof it worked]
+You're done when you see resolved by rules: five of twelve, all correct, and fifty six thousand five hundred and eighty euros still at stake.
+
+[Slide 7: Next]
+Try this: make rule based guess on a closed account, and all correct turns false. Rules must only act when they are sure. Next, chapter one: a model call you can trust.

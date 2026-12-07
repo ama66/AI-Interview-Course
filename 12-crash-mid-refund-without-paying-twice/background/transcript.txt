@@ -1,0 +1,15 @@
+AI Principal Engineer Coding Gym - Chapter 12 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter twelve: what happens when the server dies in the middle of an agent run that moves money.
+
+[Slide 2: Why plain retries pay twice]
+The refund goes out, then the server dies before it records the result. If you simply run the request again, the refund runs again. Two refunds for one request.
+
+[Slide 3: Durable steps + idempotency]
+Durable execution makes every model call and tool call a step and saves its output when it finishes. On restart, finished steps return their saved output instead of running. The step that crashed runs again with the same idempotency key, so the ledger recognises it and moves nothing. You need both parts.
+
+[Slide 4: In the interview]
+In the interview. Position: runs that move money must survive a crash without repeating effects. Mechanism: durable steps, replay, an idempotency key. Evidence: without it, seven twenty refunded for a three sixty request, with it, exactly three sixty. Trade off: a database write per step.

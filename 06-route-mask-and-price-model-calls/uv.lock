@@ -1,0 +1,8 @@
+version = 1
+revision = 3
+requires-python = ">=3.12"
+
+[[package]]
+name = "ch06-route-mask-and-price-model-calls"
+version = "0.1.0"
+source = { virtual = "." }

@@ -1,0 +1,5 @@
+[project]
+name = "ch02-see-a-model-cannot-act-alone"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []

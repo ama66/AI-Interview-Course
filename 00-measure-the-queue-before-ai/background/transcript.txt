@@ -1,0 +1,18 @@
+AI Principal Engineer Coding Gym - Chapter 00 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter zero, three ideas: how a payment fails, what an exception queue is, and why you measure a baseline before proposing any A I.
+
+[Slide 2: How a payment comes back]
+A bank sends a transfer to another bank. If something is wrong, the other bank rejects it with a status report, and the report carries a reason code from the I S O twenty twenty two standard. A C zero one means a wrong account number. A C zero four, a closed account. B E zero four, a missing creditor address. A G zero one, the payment is forbidden, often by screening.
+
+[Slide 3: The exception queue]
+Every rejection lands in an exception queue. Someone in operations has to repair it, return the money, or escalate it. Each case costs analyst time. That queue is the work an agent would help with.
+
+[Slide 4: Measure before you propose]
+Before any A I, measure what plain code fixes. A space in an I B A N or a bank code in the wrong case can be fixed with certainty. Screening hits always go to a person. What's left is the real work for an agent, and that count is the baseline every later number is compared with.
+
+[Slide 5: In the interview]
+In the interview, say it in four parts. Position: you start from the queue and a measured baseline, not from a model. Mechanism: rules fix what is certain, an agent proposes on the rest inside risk tiers. Evidence: your baseline, in numbers. Trade off: a slower first demo, in exchange for numbers operations and risk will trust. Chapter zero gives you that baseline.

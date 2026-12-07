@@ -1,0 +1,5 @@
+[project]
+name = "ch18-decide-build-or-buy-with-numbers"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []

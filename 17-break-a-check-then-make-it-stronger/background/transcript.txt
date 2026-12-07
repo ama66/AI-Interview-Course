@@ -1,0 +1,15 @@
+AI Principal Engineer Coding Gym - Chapter 17 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter seventeen: why a green check can be lying, and how to test the test.
+
+[Slide 2: Reconciliation]
+Reconciliation compares what the bank told the rail to pay with what actually settled. A check that only compares totals passes when two errors cancel out, or when dollars settle as euros for the same number. Green check, wrong money.
+
+[Slide 3: Three states]
+So attack every check in three states. Seed a fault and confirm the old check misses it. Write a stronger one and confirm it catches it. Confirm it stays green on correct data. Then ask what wrong result would still pass.
+
+[Slide 4: In the interview]
+In the interview. Position: attack every check before trusting it. Mechanism: seed a fault, prove the old check misses it, prove the new one catches it without false alarms. Evidence: the totals check passed two real faults. Trade off: stronger checks cost more, spent where money moves.

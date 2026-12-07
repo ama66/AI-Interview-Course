@@ -1,0 +1,25 @@
+AI Principal Engineer Coding Gym - Chapter 07
+Check a model call fits the payment deadline, then size capacity and break-even
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter seven. Goal: answer three serving questions with arithmetic. Does a model call fit inside an instant payment's ten second budget? How many G P U replicas does the repair queue need? And when is a self-hosted small model cheaper than an A P I?
+
+[Slide 2: Inputs]
+You need uv. This lab is plain arithmetic, and every input sits at the top of its block, so you can change it.
+
+[Slide 3: Outputs]
+Four thousand two hundred and fifty milliseconds are left for a model. One call fits, an agent loop with a tool round trip does not. The peak hour needs four replicas. And the small model tier is cheaper at every share tested.
+
+[Slide 4: How the code works]
+The lab takes a few inputs: volumes, latencies and prices. It subtracts every fixed step from the ten second budget, turns the peak hour into tokens per second and then replicas, and compares the monthly cost of an all A P I setup with a small model tier plus A P I for the rest.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab zero four serving dot py.
+
+[Slide 6: Proof it worked]
+You're done when you see what fits the budget, four replicas, and the break-even lines.
+
+[Slide 7: Next]
+Change the daily volume and rerun: the capacity and the costs follow. Next, chapter eight: retrieval.

@@ -1,0 +1,5 @@
+[project]
+name = "ch03-give-the-model-one-tool-and-a-loop"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []

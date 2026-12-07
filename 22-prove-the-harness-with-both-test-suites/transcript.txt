@@ -1,0 +1,25 @@
+AI Principal Engineer Coding Gym - Chapter 22
+Prove the harness holds: run both test suites
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter twenty two. Goal: run the two test suites that hold the whole course together, six tests for RepairDesk and seventeen for the PayGuard harness, and see them pass.
+
+[Slide 2: Inputs]
+You need uv. Both codebases ship in this chapter's folder.
+
+[Slide 3: Outputs]
+RepairDesk's six tests pass: rules are never wrong, screening hits never reach a model, the ledger detects edits, and every lab runs. PayGuard's seventeen tests pass too.
+
+[Slide 4: How the code works]
+Each codebase has its own tests. The RepairDesk tests check the invariants and run every lab. The PayGuard tests check every layer of the harness: contracts, scope, gate, compaction, durability and routing.
+
+[Slide 5: How to run it]
+Run uv sync once, then unittest discover on each tests folder.
+
+[Slide 6: Proof it worked]
+You're done when both suites say O K.
+
+[Slide 7: Next]
+Break something from an earlier chapter and see which test catches it. That's the end of the course.

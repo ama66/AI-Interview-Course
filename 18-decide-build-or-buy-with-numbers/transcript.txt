@@ -1,0 +1,25 @@
+AI Principal Engineer Coding Gym - Chapter 18
+Decide build vs buy with a three-year cost model and weighted criteria
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter eighteen. Goal: compare buying a vendor module, building on the client's platform, and a hybrid, first on three year cost and savings, then on weighted criteria money doesn't capture.
+
+[Slide 2: Inputs]
+You need uv. Every assumption sits at the top of the file, so you can replace it with a client's numbers.
+
+[Slide 3: Outputs]
+Over three years, hybrid has the best net value. But on the weighted criteria, which include keeping data inside the client and lock in, building scores highest, so that is the recommendation on these inputs.
+
+[Slide 4: How the code works]
+Every assumption sits at the top. For each option, cost is setup plus yearly cost plus per case cost while live, and saving is the manual work it removes. Then five criteria are scored from one to five and weighted. The method is what you defend; the numbers are the client's.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab eleven build versus buy dot py.
+
+[Slide 6: Proof it worked]
+You're done when the net values and the weighted scores print, with a recommendation.
+
+[Slide 7: Next]
+Change a weight and the answer can change. That's why the weights are written down. Next, chapter nineteen: audit evidence.

@@ -1,0 +1,25 @@
+AI Principal Engineer Coding Gym - Chapter 09
+Keep a long case inside a token budget with compaction and case memory
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter nine. Goal: run a long case where the messages keep growing, keep it inside a token budget by summarising old turns, and save the facts that must outlive the conversation.
+
+[Slide 2: Inputs]
+You need uv. There is no API key: PayGuard runs on a scripted stand-in model, and the payguard package ships in the chapter folder.
+
+[Slide 3: Outputs]
+Without a context engine the messages grow to about two thousand three hundred tokens. With a budget, two compactions keep them under it, and the result is the same refund. Case memory keeps two facts and refuses a duplicate.
+
+[Slide 4: How the code works]
+Before each model call, the engine estimates the tokens. Over the budget, it replaces older messages with a summary and keeps the most recent ones word for word, never splitting a tool call from its result. Facts worth keeping go to a small file on disk, and are loaded into the system prompt of the next conversation.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python demos slash zero five context dot py.
+
+[Slide 6: Proof it worked]
+You're done when you see two compactions and the same refund, and the duplicate fact is refused.
+
+[Slide 7: Next]
+Lower the budget and watch more compactions with the same answer. Next, chapter ten: risk tiers and safe resends.

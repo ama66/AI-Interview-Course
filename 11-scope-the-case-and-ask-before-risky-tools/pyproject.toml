@@ -1,0 +1,5 @@
+[project]
+name = "ch11-scope-the-case-and-ask-before-risky-tools"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []

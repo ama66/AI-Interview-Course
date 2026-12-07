@@ -1,0 +1,25 @@
+AI Principal Engineer Coding Gym - Chapter 02
+Show that a model on its own cannot look up a payment
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter two. Goal: see for yourself that a model alone can only produce text. The payment is in the ledger, and the model still can't tell you its status.
+
+[Slide 2: Inputs]
+You need uv. There is no API key: PayGuard runs on a scripted stand-in model, and the payguard package ships in the chapter folder.
+
+[Slide 3: Outputs]
+You get the ledger's record for payment ten forty two, and the model's reply that it has no access. That gap is why the next chapters add tools.
+
+[Slide 4: How the code works]
+The ledger is a small SQLite table with the payment in it. The question goes to the model with no tools. The model can only answer with text, so it says it has no access.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python demos slash zero one bare model dot py.
+
+[Slide 6: Proof it worked]
+You're done when the ledger shows the payment and the model says it can't check it.
+
+[Slide 7: Next]
+A real model gives the same kind of answer. Next, chapter three: one tool and a loop.

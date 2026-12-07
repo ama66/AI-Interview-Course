@@ -1,0 +1,25 @@
+AI Principal Engineer Coding Gym - Chapter 04
+Turn tools into contracts the harness checks before running them
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter four. Goal: treat every tool as a contract. The model sees a name, a description and a schema. The harness checks every call against it before any code runs.
+
+[Slide 2: Inputs]
+You need uv. There is no API key: PayGuard runs on a scripted stand-in model, and the payguard package ships in the chapter folder.
+
+[Slide 3: Outputs]
+You see exactly what the model gets for one tool, four bad calls stopped by the checks, and a full refund run from start to finish.
+
+[Slide 4: How the code works]
+Each tool has two halves. The model reads the name, the description and the JSON schema. Only the harness holds the function. A call is checked for missing arguments, unknown arguments and wrong types. Then the tool applies its own rules, like the thirty day refund window. Errors come back as text, so the model can read them and recover.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python demos slash zero three tools dot py.
+
+[Slide 6: Proof it worked]
+You're done when the bad calls come back as errors and the refund lands in the ledger.
+
+[Slide 7: Next]
+Add an argument the schema doesn't know and the harness rejects it. Next, chapter five: one payment through every layer.

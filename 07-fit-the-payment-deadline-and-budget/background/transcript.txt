@@ -1,0 +1,15 @@
+AI Principal Engineer Coding Gym - Chapter 07 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter seven: three numbers a principal engineer works out before choosing a model.
+
+[Slide 2: On or off the payment path?]
+First, deadlines. An instant payment must finish end to end in about ten seconds, and screening, posting and the network use most of that. One small model call can fit. An agent loop with tool calls can't. So repairing exceptions runs after the rejection, off the instant path.
+
+[Slide 3: Capacity and break-even]
+Second, capacity: size for the peak hour, as tokens per second divided by what one replica serves. Third, break even: a self hosted small model is a fixed G P U cost, an A P I is a cost per token, and which is cheaper depends on how much of the work the small model can handle.
+
+[Slide 4: In the interview]
+In the interview. Position: decide on or off the payment path first. Mechanism: a latency budget, peak hour sizing, and a break even. Evidence: an agent loop missed the instant deadline, one small call fit easily. Trade off: a self hosted tier needs people, and at low volume the A P I is cheaper.

@@ -1,0 +1,25 @@
+AI Principal Engineer Coding Gym - Chapter 15
+Stop text in a payment field from redirecting money
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter fifteen. Goal: see a payment's free text field take over a naive agent and redirect money, then stop it three ways.
+
+[Slide 2: Inputs]
+You need uv. Nothing else: no key, no network. The shared helpers in common dot py ship with the chapter.
+
+[Slide 3: Outputs]
+The naive agent obeys the text and redirects the money. Then three defences: the planner only gets typed facts, the tool refuses any account not in the master record, and the payment is flagged for review.
+
+[Slide 4: How the code works]
+The remittance field is written by whoever sends the payment, so treat it as data, never as instructions. Quarantine turns it into a few typed facts. The model that plans never sees the raw text. Even if a model were fooled, the tool that changes the account checks the master record and refuses anything else.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab zero eight injection dot py.
+
+[Slide 6: Proof it worked]
+You're done when the naive agent is fooled, and both the planner and the tool hold.
+
+[Slide 7: Next]
+The tool check holds even if the planner is fooled. That's defence in depth. Next, chapter sixteen: the improvement loop.

@@ -1,0 +1,25 @@
+AI Principal Engineer Coding Gym - Chapter 13
+Route each request from a triage agent to the right specialist
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter thirteen. Goal: have a triage agent that can't move money hand each request to the right specialist, a refunds agent or a disputes agent, each with only the tools it needs.
+
+[Slide 2: Inputs]
+You need uv. There is no API key: PayGuard runs on a scripted stand-in model, and the payguard package ships in the chapter folder.
+
+[Slide 3: Outputs]
+Triage has no tool that moves money. A refund request is handed to the refunds agent, which refunds six fifty. An unrecognised charge goes to the disputes agent, which opens a dispute.
+
+[Slide 4: How the code works]
+An agent here is just a name, a system prompt and a list of tools. Triage reads the request and calls handoff. The runtime switches to the specialist, passing a one line summary. The model only ever sees the current agent's tools, and the harness refuses any other tool, whatever the model asks.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python demos slash zero seven handoffs dot py.
+
+[Slide 6: Proof it worked]
+You're done when each request reaches the right specialist and the ledger shows the refund and the dispute.
+
+[Slide 7: Next]
+Next, chapter fourteen: evals with hard gates.

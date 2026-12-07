@@ -1,0 +1,15 @@
+AI Principal Engineer Coding Gym - Chapter 21 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter twenty one: the forty five minute system design round, and how the capstone becomes your answer.
+
+[Slide 2: The 45-minute round]
+The design round runs in five parts. Clarify the users, volumes, risk and deadlines. Do the back of the envelope numbers. Draw the platform and follow one case through it. Go deep where they push, naming trade offs. And close with how you'd measure it.
+
+[Slide 3: Your scorecard]
+The capstone gives you that close. How much rules decide, how much is fully automatic, how much needs one click or a person, how accurate the proposals are, the cost per exception, and the invariants that block a release if any one fails.
+
+[Slide 4: In the interview]
+In the interview. Position: present outcomes and invariants, not just a diagram. Mechanism: rules, cascade, guards, tiers and a ledger, measured end to end. Evidence: five hundred exceptions, thirty seven percent automatic, every invariant passing. Trade off: the numbers are illustrative, the method is what you defend.

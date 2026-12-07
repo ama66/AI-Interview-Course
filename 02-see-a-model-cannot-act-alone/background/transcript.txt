@@ -1,0 +1,12 @@
+AI Principal Engineer Coding Gym - Chapter 02 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter two, one idea: a model on its own can only produce text. Everything an agent does in the world is done by code around it, called the harness.
+
+[Slide 2: Model vs harness]
+The model reads messages and writes text. It can't query a database or call an A P I. The harness is everything around it: the tools, the checks, the permissions, the memory and the recovery. In a real system most of the engineering is in the harness, not the model.
+
+[Slide 3: In the interview]
+In the interview. Position: the model proposes, the harness acts. Mechanism: tools, checks and permissions live in code you control. Evidence: a bare model can't even read a payment's status. Trade off: more code to own, and every action is under your control.

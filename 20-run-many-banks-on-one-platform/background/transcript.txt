@@ -1,0 +1,15 @@
+AI Principal Engineer Coding Gym - Chapter 20 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter twenty: running one platform for many client banks.
+
+[Slide 2: Three promises to every tenant]
+A shared platform makes three promises. Isolation: no bank sees another's data. Fairness: one bank's flood can't starve the others. Metering: every call is charged to the right bank. And how separate each bank is, shared pool, bridge, or its own silo, is chosen per contract.
+
+[Slide 3: Enforce it below the prompt]
+Enforce it below the prompt. Tenant scope lives in the data layer, quotas per tenant at the gateway, and isolation tests run on every change.
+
+[Slide 4: In the interview]
+In the interview. Position: isolation in the data layer, proven by tests. Mechanism: scoped stores, quotas, metering, isolation level by contract. Evidence: the flooding bank was throttled, the other fully served. Trade off: stronger isolation costs more, so make it configuration.

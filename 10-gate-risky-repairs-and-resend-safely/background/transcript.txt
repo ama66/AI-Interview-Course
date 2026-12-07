@@ -1,0 +1,15 @@
+AI Principal Engineer Coding Gym - Chapter 10 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter ten: how much an agent is allowed to do, who decides it finished, and how to send money exactly once.
+
+[Slide 2: Risk-tiered autonomy]
+Each action gets a tier, agreed with risk. Tier one runs on its own, like a formatting fix. Tier two needs a second person, because it changes where money goes. Tier three is for people only. An action moves up a tier only on evidence.
+
+[Slide 3: A done contract and exactly once]
+What done means is written before the run, and a gate, not the agent, checks it from the rail's own record. Every send carries an idempotency key that names the intent, so if the process crashes after sending and runs again, the rail sees the same key and moves no new money.
+
+[Slide 4: In the interview]
+In the interview. Position: the agent proposes, tiers decide authority, a gate decides completion. Mechanism: tiers, idempotency keys, a done contract. Evidence: a crash produced one payment, and a changed amount was refused. Trade off: tier two keeps people in the loop. That's the price of acting on money.

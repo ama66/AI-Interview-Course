@@ -1,0 +1,15 @@
+AI Principal Engineer Coding Gym - Chapter 05 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter five: the platform you'll describe in the interview, in four layers and a governance plane.
+
+[Slide 2: Four layers and a governance plane]
+A platform answer has four layers and a plane across them. Requests come in through channels. The agent runtime runs the loops, tiers and state. Every model call goes through a gateway. Agents reach data and systems through tools. And governance, meaning evals, audit and security, runs across all of them.
+
+[Slide 3: Explain it with one case]
+Don't list boxes. Follow one payment through them. Each layer answers a question risk will ask: who decided, which model saw the data, who approved, did it send twice. And if every layer writes to a ledger, the audit trail comes for free.
+
+[Slide 4: In the interview]
+In the interview. Position: explain the platform by following one payment. Mechanism: rules, gateway, runtime, tools, tier, idempotent send, ledger. Evidence: seven steps and a six entry trail, produced automatically. Trade off: more parts than one script, and each one answers a question risk will ask.

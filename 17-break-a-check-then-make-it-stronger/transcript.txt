@@ -1,0 +1,25 @@
+AI Principal Engineer Coding Gym - Chapter 17
+Break a reconciliation check, then build one that catches the fault
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Chapter seventeen. Goal: find faults that a totals check lets through, build a one to one check that catches them, and name what it still can't see.
+
+[Slide 2: Inputs]
+You need uv. Nothing else: no key, no network. The shared helpers in common dot py ship with the chapter.
+
+[Slide 3: Outputs]
+The totals check stays green over two real faults. The one to one check turns red and names each payment. It raises no false alarm on correct data. And it still can't see money paid to the wrong beneficiary.
+
+[Slide 4: How the code works]
+The lab seeds two faults: two errors that cancel out, and a dollar payment settled as euros. The totals check passes both. The stronger check matches every payment one to one on amount and currency, and looks for missing, extra and duplicated lines. Then you ask what would still pass.
+
+[Slide 5: How to run it]
+Run uv sync once, then uv run python lab ten attack the check dot py.
+
+[Slide 6: Proof it worked]
+You're done when check one is green over the faults, check two is red, and check two is green on correct data.
+
+[Slide 7: Next]
+Add the beneficiary to the match key to close the last gap. Next, chapter eighteen: build versus buy.

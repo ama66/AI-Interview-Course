@@ -1,0 +1,15 @@
+AI Principal Engineer Coding Gym - Chapter 19 background
+
+Video narration (raw text)
+
+[Slide 1: Title]
+Before chapter nineteen: what an auditor asks, and how the architecture can answer without extra work.
+
+[Slide 2: What an auditor asks]
+An auditor asks the same few questions. Who or what proposed this, with which model and prompt version? Who approved it, and what were they shown? What exactly was executed? And can the record be trusted?
+
+[Slide 3: Evidence as a by-product]
+Make the evidence a by-product. A hash chained ledger, where each entry carries the hash of the one before, so any edit breaks the chain at that entry. An evidence pack is then one query. And scheduled scans make sure no card number or security code sits in the logs.
+
+[Slide 4: In the interview]
+In the interview. Position: evidence falls out of the architecture. Mechanism: a hash chained ledger, versions on every proposal, approvals with what was shown, storage scans. Evidence: an edit broke the chain at the exact entry. Trade off: more retained data to govern.
