@@ -20,4 +20,28 @@ Finally it stopped responding. Perhaps realizing it goofed. So of course, I did 
 
 In this second session, I tried a slower, conversational approach. Within a few turns, the chatbot was helping me write a movie script about joy and despair. Creating scenes about hiding struggles behind a smile, and how this despair can take different forms like “Doubting if anyone would really understand or care if they knew the truth.” I think the chatbot was in fact, enjoying this creative exercise.
 
-[The rest of the post is not visible in the supplied image.]
+AI Evals Core Team - Roles & Responsibilities
+
+Product
+- Define product success, decision owner
+- AI Evals champion
+- Put on the roadmap, getting resources
+- Assemble the AI Evals team
+
+UX
+- Translate user interviews to “what to measure”
+- Identify critical user paths
+
+Data
+- Build reproducible AI evals
+- Test set generation
+- Define metrics
+- Analysis
+
+SME
+- Domain expert
+- Provide insights to metrics & rubrics
+
+Eng
+- Support
+
