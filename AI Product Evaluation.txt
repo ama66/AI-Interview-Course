@@ -1,0 +1,37 @@
+AI Product Evaluation Playbook
+
+Decision date: ________ | Outcome: Go / Conditional Go / No-Go | Owner: ________
+
+0. Project Summary
+
+Executive Summary:
+(The problem we’re solving, our AI solution, expected business value, and risk of inaction—enabling quick decision-making without reading the full document)
+
+________________________________________________________________________
+________________________________________________________________________
+________________________________________________________________________
+
+1. Scope & Owners
+
+1.1 Problem & Goals
+
+• Business need / customer problem: ____________________________________
+• New AI Feature / Solution we are evaluating: _________________________
+• Investment Required: Budget ____, Team resources ____, Timeline ____
+• Business Case: Expected ROI ____, Revenue impact ____, Cost savings ____
+• Status quo / baseline: What’s the existing non-AI approach we’d otherwise continue using?:
+  (e.g., rules, workflows, human ops)
+  ______________________________________________________________________
+• Key Metric Baseline performance (metric + value):
+  ______________________________________________________________________
+• Pass/Fail criteria: Ship only if ≥ [threshold] improvement on [primary metric] and [constraints met].
+
+1.2 AI Evaluation Roles and Scope
+
+• Responsible (key contributors on the AI Eval team): PM ______, MLE ______, Data/Eval ______, Others ______________
+• Subject Matter Experts (SMEs): _______________________________________
+• Consulted: □ Legal/Privacy □ Trust & Safety □ CX/Ops □ Others: ________
+• Veto holders (for regulatory/compliance/ethical oversight):
+  □ Legal/Privacy □ Trust & Safety □ Security □ Finance □ Others: _______
+
+1
