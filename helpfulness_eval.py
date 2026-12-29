@@ -59,3 +59,15 @@ def judge_response(
     result = json.loads(content)
 
     return result
+
+from helpfulness_eval import judge_response, HELPFULNESS_EVAL_PROMPT
+
+result = judge_response(
+    eval_prompt=HELPFULNESS_EVAL_PROMPT,
+    question="What is retrieval-augmented generation?",
+    actual_output="RAG combines information retrieval with LLM generation.",
+    expected_output="RAG retrieves relevant external information to improve LLM responses."
+)
+
+print(result)
+
